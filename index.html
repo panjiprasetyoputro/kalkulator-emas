@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Cicilan Emas Indonesia: Perbandingan &amp; Update Harga Harian</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #faf8f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe7;
+      --bg-header: #1c1917;
+      --text-header: #faf8f4;
+      --text-header-muted: #d6d3d1;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --border-main: #e2dcd0;
+      --border-strong: #c8bfb0;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --accent-text: #78350f;
+      --positive: #047857;
+      --positive-soft: #ecfdf5;
+      --positive-border: #a7f3d0;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --chart-grid: #e7e2d8;
+      --chart-tick: #57534e;
+      --chart-principal: #292524;
+      --chart-margin: #b45309;
+      --chart-admin: #a8a29e;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #12110f;
+      --bg-surface: #1c1917;
+      --bg-subtle: #26221e;
+      --bg-header: #0c0b0a;
+      --text-header: #faf8f4;
+      --text-header-muted: #d6d3d1;
+      --text-primary: #f5f5f4;
+      --text-secondary: #d6d3d1;
+      --border-main: #332e29;
+      --border-strong: #4a433c;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: #451a03;
+      --accent-text: #fde68a;
+      --positive: #34d399;
+      --positive-soft: #064e3b;
+      --positive-border: #065f46;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --danger-border: #7f1d1d;
+      --chart-grid: #332e29;
+      --chart-tick: #d6d3d1;
+      --chart-principal: #e7e5e4;
+      --chart-margin: #f59e0b;
+      --chart-admin: #78716c;
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .font-editorial {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a[href],
+    button:not(:disabled),
+    select:not(:disabled),
+    summary,
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    input[type="range"]:not(:disabled),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .field-input {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      min-height: 44px;
+    }
+
+    .field-input:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .site-header {
+      background-color: var(--bg-header);
+      color: var(--text-header);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: #f59e0b;
+      color: #1c1917;
+      border-color: #d97706;
+      font-weight: 700;
+    }
+
+    .tab-btn[aria-selected="false"] {
+      color: #e7e5e4;
+      background-color: transparent;
+    }
+
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #292524;
+      color: #ffffff;
+      border-color: #57534e;
+    }
+
+    .tab-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: #f59e0b;
+      color: #1c1917;
+      border: 1px solid #d97706;
+      border-radius: 6px;
+      min-height: 44px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #fbbf24;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-header-secondary {
+      background-color: #292524;
+      color: #faf8f4;
+      border: 1px solid #57534e;
+      border-radius: 6px;
+      min-height: 44px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-header-secondary:hover:not(:disabled) {
+      background-color: #44403c;
+      border-color: #a8a29e;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      min-height: 44px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .chip-active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      min-height: 44px;
+    }
+
+    [data-theme="dark"] .chip-active {
+      color: #1c1917;
+    }
+
+    .chip-inactive {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      min-height: 44px;
+    }
+
+    .chip-inactive:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-subtle);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      min-height: 32px;
+    }
+
+    .bullion-rule {
+      border-top: 2px solid var(--accent);
+    }
+
+    .provider-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .provider-row:hover {
+      border-color: var(--accent);
+    }
+
+    .provider-row-best {
+      background-color: var(--positive-soft);
+      border: 1.5px solid var(--positive);
+      border-radius: 8px;
+    }
+
+    .tag-best {
+      background-color: var(--positive);
+      color: #ffffff;
+      border-radius: 4px;
+    }
+
+    [data-theme="dark"] .tag-best {
+      color: #052e16;
+    }
+
+    .tag-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .toast-item {
+      border-radius: 6px;
+      animation: toastIn 0.2s ease-out forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-amber-400">BUKU BESAR PEMBIAYAAN LOGAM MULIA INDONESIA</p>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight mt-0.5 text-stone-50">
+            Kalkulator Cicilan &amp; Tabungan Emas
+          </h1>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-header-muted);">
+            Perbandingan angsuran Pegadaian, BCA Syariah, BSI, CIMB Niaga Syariah, dan simulasi Tabungan Emas Pegadaian.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 bg-stone-900 border border-stone-700 rounded-lg p-3">
+          <div class="flex flex-col mr-1">
+            <div class="flex items-center gap-2">
+              <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+              <span id="syncStatusLabel" class="text-xs font-semibold text-amber-300">Acuan 14 Des 2026</span>
+            </div>
+            <div class="text-xs text-stone-200 mt-0.5 tabular-nums">
+              Spot XAU/IDR: <strong id="headerSpotPrice" class="text-white">Rp 2.199.884/gr</strong>
+              <span id="headerSpotDelta" class="ml-1 text-emerald-300 font-semibold">(0,00%)</span>
+            </div>
+            <div id="syncTimestamp" class="text-xs text-stone-300 mt-0.5">Diperbarui: 14 Des 2026</div>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnSyncLive" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 text-xs">
+              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>Update Live</span>
+            </button>
+            <button id="btnResetBaseline" type="button" aria-label="Reset harga ke acuan resmi 14 Desember 2026" class="btn-header-secondary inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] text-xs font-semibold">
+              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span class="hidden sm:inline">Reset</span>
+            </button>
+            <button id="btnThemeToggle" type="button" aria-label="Ubah mode tema terang atau gelap" class="btn-header-secondary inline-flex items-center justify-center px-3 min-w-[44px] text-xs font-semibold">
+              <span id="themeToggleLabel">Gelap</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-700 pt-4" aria-label="Navigasi utama">
+        <div class="inline-flex flex-wrap bg-stone-900 p-1 rounded-lg border border-stone-700 gap-1" role="tablist">
+          <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="viewCalc" tabindex="0" class="tab-btn px-3.5 text-xs sm:text-sm">
+            Cicilan Emas
+          </button>
+          <button id="tabTabungan" type="button" role="tab" aria-selected="false" aria-controls="viewTabungan" tabindex="-1" class="tab-btn px-3.5 text-xs sm:text-sm">
+            Tabungan Emas Pegadaian
+          </button>
+          <button id="tabSchedule" type="button" role="tab" aria-selected="false" aria-controls="viewSchedule" tabindex="-1" class="tab-btn px-3.5 text-xs sm:text-sm">
+            Jadwal &amp; Proyeksi
+          </button>
+          <button id="tabPrices" type="button" role="tab" aria-selected="false" aria-controls="viewPrices" tabindex="-1" class="tab-btn px-3.5 text-xs sm:text-sm">
+            Daftar Harga Hari Ini
+          </button>
+        </div>
+
+        <button id="btnCopySummary" type="button" class="btn-header-secondary inline-flex items-center gap-1.5 px-3.5 text-xs font-semibold">
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Salin Ringkasan</span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="syncLoadingBar" class="hidden bg-amber-600 text-stone-950 text-xs font-semibold py-1.5 px-4 text-center" role="status" aria-live="polite">
+      Memuat harga emas terbaru dari prices.json / sumber publik...
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div id="syncErrorBanner" class="hidden rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background-color: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger);" role="alert">
+      <div class="text-xs sm:text-sm">
+        <strong class="font-bold">Sinkronisasi harga live tidak tersedia.</strong>
+        <span class="block sm:inline sm:ml-1">Aplikasi menampilkan harga resmi acuan 14 Desember 2026. Anda dapat mencoba lagi atau memakai Input Harga Manual.</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnRetrySync" type="button" class="btn-secondary px-3 text-xs font-semibold">Coba Lagi</button>
+        <button id="btnDismissError" type="button" aria-label="Tutup pemberitahuan error" class="btn-secondary px-3 text-xs font-semibold">Tutup</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: CICILAN EMAS -->
+    <section id="viewCalc" role="tabpanel" aria-labelledby="tabCalc" class="space-y-6">
+      <div class="surface-card bullion-rule p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 lg:border-r lg:pr-6" style="border-color: var(--border-main);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-muted">Angsuran Terendah per Bulan</span>
+              <span id="kpiBrandBadge" class="tag-accent text-xs font-semibold px-2 py-0.5">Antam LM</span>
+            </div>
+            <div id="kpiLowestMonthly" class="font-editorial tabular-nums text-3xl sm:text-4xl font-bold mt-1.5" style="color: var(--positive);">Rp 0</div>
+            <p id="kpiLowestProvider" class="text-xs sm:text-sm text-muted mt-1">-</p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <span class="text-xs font-semibold text-muted block">Total Harga Emas</span>
+              <div id="kpiGoldTotal" class="tabular-nums text-lg sm:text-xl font-bold mt-1">Rp 0</div>
+              <span id="kpiGoldSub" class="text-xs text-muted block mt-0.5">10 gr x 1 keping</span>
+            </div>
+            <div class="sm:border-l sm:pl-4" style="border-color: var(--border-main);">
+              <span class="text-xs font-semibold text-muted block">Total Bayar Paling Hemat</span>
+              <div id="kpiBestTotal" class="tabular-nums text-lg sm:text-xl font-bold mt-1">Rp 0</div>
+              <span id="kpiBestTotalSub" class="text-xs text-muted block mt-0.5">Termasuk DP, margin, admin</span>
+            </div>
+            <div class="sm:border-l sm:pl-4" style="border-color: var(--border-main);">
+              <span class="text-xs font-semibold text-muted block">Estimasi Buyback</span>
+              <div id="kpiBuyback" class="tabular-nums text-lg sm:text-xl font-bold mt-1">Rp 0</div>
+              <span id="kpiBuybackSub" class="text-xs text-muted block mt-0.5">Spread jual-beli acuan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 surface-card p-5 space-y-5">
+          <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-main);">
+            <h2 class="font-editorial text-lg font-bold">Parameter Simulasi</h2>
+            <span id="priceModePill" class="tag-accent text-xs font-semibold px-2 py-0.5">Acuan 14 Des</span>
+          </div>
+
+          <div>
+            <label for="selectBrand" class="block text-xs font-semibold mb-1.5">Merek Emas Batangan</label>
+            <select id="selectBrand" class="field-input w-full px-3 text-sm font-medium">
+              <option value="antam_lm">Antam (Logam Mulia Resmi)</option>
+              <option value="antam_pegadaian">Antam (Pegadaian)</option>
+              <option value="galeri24">Galeri 24 (Pegadaian)</option>
+              <option value="ubs">UBS (Pegadaian)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold">Pecahan Gramasi</span>
+              <span id="selectedGramPriceHint" class="text-xs font-bold tabular-nums" style="color: var(--accent);">Rp 0 / keping</span>
+            </div>
+            <div id="weightChips" class="grid grid-cols-3 sm:grid-cols-4 gap-2" role="group" aria-label="Pilih pecahan gramasi emas"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inputQty" class="block text-xs font-semibold mb-1.5">Jumlah Keping</label>
+              <div class="flex items-center field-input overflow-hidden p-0">
+                <button id="btnQtyMinus" type="button" class="min-h-[44px] min-w-[44px] font-bold text-base hover:opacity-80" aria-label="Kurangi jumlah keping">-</button>
+                <input id="inputQty" type="number" min="1" max="50" value="1" class="w-full text-center bg-transparent text-sm font-bold tabular-nums min-h-[44px]" />
+                <button id="btnQtyPlus" type="button" class="min-h-[44px] min-w-[44px] font-bold text-base hover:opacity-80" aria-label="Tambah jumlah keping">+</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="selectTenor" class="block text-xs font-semibold mb-1.5">Tenor Cicilan</label>
+              <select id="selectTenor" class="field-input w-full px-3 text-sm font-semibold">
+                <option value="3">3 Bulan</option>
+                <option value="6">6 Bulan</option>
+                <option value="12" selected>12 Bulan (1 Thn)</option>
+                <option value="18">18 Bulan</option>
+                <option value="24">24 Bulan (2 Thn)</option>
+                <option value="36">36 Bulan (3 Thn)</option>
+                <option value="48">48 Bulan (4 Thn)</option>
+                <option value="60">60 Bulan (5 Thn)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="rangeDp" class="text-xs font-semibold">Uang Muka (DP)</label>
+              <span class="text-xs font-bold tabular-nums" style="color: var(--accent);"><span id="dpPercentLabel">15</span>% (<span id="dpAmountPreview">Rp 0</span>)</span>
+            </div>
+            <input id="rangeDp" type="range" min="0" max="50" step="5" value="15" class="w-full" />
+            <div class="flex justify-between text-xs text-muted mt-0.5 tabular-nums">
+              <span>0%</span>
+              <span>15%</span>
+              <span>30%</span>
+              <span>50%</span>
+            </div>
+            <p class="text-xs text-muted mt-1.5">
+              Jika DP di bawah batas minimal penyedia, sistem otomatis menyesuaikan ke DP minimal penyedia tersebut.
+            </p>
+          </div>
+
+          <div class="pt-3 border-t" style="border-color: var(--border-main);">
+            <label for="toggleEligibleOnly" class="flex items-center justify-between gap-2 min-h-[44px]">
+              <span class="text-xs font-semibold">Hanya penyedia yang cocok persis (tenor &amp; gram)</span>
+              <input id="toggleEligibleOnly" type="checkbox" class="w-5 h-5 rounded" />
+            </label>
+          </div>
+
+          <div class="pt-3 border-t" style="border-color: var(--border-main);">
+            <label for="toggleManualPrice" class="flex items-center justify-between gap-2 min-h-[44px]">
+              <span class="text-xs font-semibold">Input Harga Emas Manual (/gram)</span>
+              <input id="toggleManualPrice" type="checkbox" class="w-5 h-5 rounded" />
+            </label>
+            <div id="manualPriceBox" class="hidden mt-2 space-y-1.5">
+              <label for="inputManualPrice" class="block text-xs text-muted">Harga per gram (Rupiah)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-3 text-xs font-semibold text-muted">Rp</span>
+                <input id="inputManualPrice" type="number" min="500000" step="1000" value="2495000" class="field-input w-full pl-9 pr-12 text-sm font-bold tabular-nums" />
+                <span class="absolute right-3 top-3 text-xs text-muted">/gr</span>
+              </div>
+              <p class="text-xs text-muted">
+                Harga total dihitung dari harga manual per gram dikalikan berat total.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t" style="border-color: var(--border-main);">
+            <button id="btnToggleCustomRates" type="button" aria-expanded="false" aria-controls="customRatesPanel" class="btn-secondary w-full flex items-center justify-between px-3 text-xs font-semibold">
+              <span>Sesuaikan Margin / Tarif Promo</span>
+              <span id="customRatesStateText" class="text-muted">Buka</span>
+            </button>
+            <div id="customRatesPanel" class="hidden mt-3 space-y-3 surface-subtle p-3">
+              <div id="customRatesList" class="space-y-2.5"></div>
+              <button id="btnResetRates" type="button" class="btn-secondary w-full text-xs font-semibold">
+                Reset Tarif Resmi Default
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+          <div class="surface-card p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b" style="border-color: var(--border-main);">
+              <div>
+                <h2 class="font-editorial text-lg font-bold">Perbandingan Penyedia Cicilan Emas</h2>
+                <p class="text-xs text-muted mt-0.5">Skema resmi terverifikasi berdasarkan parameter simulasi Anda.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="selectSort" class="text-xs font-semibold text-muted shrink-0">Urutkan:</label>
+                <select id="selectSort" class="field-input px-3 text-xs font-semibold">
+                  <option value="total">Total Pembayaran Terendah</option>
+                  <option value="monthly">Cicilan Bulanan Terendah</option>
+                  <option value="upfront">Bayar Awal (DP+Admin) Terendah</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="providerCards" class="space-y-3 mt-4"></div>
+          </div>
+
+          <div class="surface-card p-5">
+            <div class="mb-4">
+              <h3 class="font-editorial text-lg font-bold">Komposisi Biaya Antar Penyedia</h3>
+              <p class="text-xs text-muted mt-0.5">Perbandingan harga pokok emas, total margin atau sewa modal, dan biaya administrasi.</p>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="comparisonChart" aria-label="Grafik komposisi biaya antar penyedia cicilan emas" role="img"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TABUNGAN EMAS PEGADAIAN -->
+    <section id="viewTabungan" role="tabpanel" aria-labelledby="tabTabungan" class="hidden space-y-6">
+      <div class="surface-card bullion-rule p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 lg:border-r lg:pr-6" style="border-color: var(--border-main);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-muted">Estimasi Saldo Emas Terkumpul</span>
+              <span class="tag-accent text-xs font-semibold px-2 py-0.5">Tabungan Emas</span>
+            </div>
+            <div id="tabKpiGrams" class="font-editorial tabular-nums text-3xl sm:text-4xl font-bold mt-1.5" style="color: var(--positive);">0,0000 gr</div>
+            <p id="tabKpiRatesSub" class="text-xs sm:text-sm text-muted mt-1 tabular-nums">Beli: Rp 22.860/0,01 gr | Buyback: Rp 22.120/0,01 gr</p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <span class="text-xs font-semibold text-muted block">Total Setoran + Biaya</span>
+              <div id="tabKpiTotalCost" class="tabular-nums text-lg sm:text-xl font-bold mt-1">Rp 0</div>
+              <span id="tabKpiFeeSub" class="text-xs text-muted block mt-0.5">Biaya kelola: Rp 0</span>
+            </div>
+            <div class="sm:border-l sm:pl-4" style="border-color: var(--border-main);">
+              <span class="text-xs font-semibold text-muted block">Estimasi Nilai Buyback Akhir</span>
+              <div id="tabKpiFutureValue" class="tabular-nums text-lg sm:text-xl font-bold mt-1" style="color: var(--accent);">Rp 0</div>
+              <span id="tabKpiGrowthSub" class="text-xs text-muted block mt-0.5">Asumsi +10%/tahun</span>
+            </div>
+            <div class="sm:border-l sm:pl-4" style="border-color: var(--border-main);">
+              <span class="text-xs font-semibold text-muted block">Proyeksi Selisih Bersih</span>
+              <div id="tabKpiNetGain" class="tabular-nums text-lg sm:text-xl font-bold mt-1" style="color: var(--positive);">Rp 0</div>
+              <span id="tabKpiNetPct" class="text-xs text-muted block mt-0.5">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 surface-card p-5 space-y-5">
+          <div class="border-b pb-3" style="border-color: var(--border-main);">
+            <h2 class="font-editorial text-lg font-bold">Simulasi Tabungan Emas</h2>
+            <p class="text-xs text-muted mt-0.5">Menabung rutin (DCA) mulai Rp 10.000 tanpa bunga atau sewa modal.</p>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold mb-1.5">Metode Perhitungan</span>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Pilih mode simulasi Tabungan Emas">
+              <button id="btnTabModeMonthly" type="button" class="text-xs font-semibold px-2 chip-active">Setoran Bulanan</button>
+              <button id="btnTabModeTarget" type="button" class="text-xs font-semibold px-2 chip-inactive">Target Gramasi</button>
+            </div>
+          </div>
+
+          <div id="tabMonthlyInputWrap">
+            <label for="inputTabMonthly" class="block text-xs font-semibold mb-1.5">Setoran Rutin per Bulan (Rp)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-3 text-xs font-semibold text-muted">Rp</span>
+              <input id="inputTabMonthly" type="number" min="10000" step="50000" value="1000000" class="field-input w-full pl-9 pr-3 text-sm font-bold tabular-nums" />
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 mt-2">
+              <button type="button" data-tab-preset="250000" class="btn-secondary text-xs font-semibold tabular-nums">250 rb</button>
+              <button type="button" data-tab-preset="500000" class="btn-secondary text-xs font-semibold tabular-nums">500 rb</button>
+              <button type="button" data-tab-preset="1000000" class="btn-secondary text-xs font-semibold tabular-nums">1 jt</button>
+            </div>
+          </div>
+
+          <div id="tabTargetInputWrap" class="hidden">
+            <label for="inputTabTargetGram" class="block text-xs font-semibold mb-1.5">Target Saldo Emas (Gram)</label>
+            <div class="relative">
+              <input id="inputTabTargetGram" type="number" min="0.1" max="1000" step="0.5" value="10" class="field-input w-full pl-3 pr-12 text-sm font-bold tabular-nums" />
+              <span class="absolute right-3 top-3 text-xs text-muted">gram</span>
+            </div>
+            <p class="text-xs text-muted mt-1.5">
+              Setoran bulanan dihitung otomatis agar saldo tercapai di akhir periode (memperhitungkan proyeksi harga rata-rata).
+            </p>
+          </div>
+
+          <div>
+            <label for="selectTabMonths" class="block text-xs font-semibold mb-1.5">Jangka Waktu Menabung</label>
+            <select id="selectTabMonths" class="field-input w-full px-3 text-sm font-semibold">
+              <option value="6">6 Bulan</option>
+              <option value="12" selected>12 Bulan (1 Tahun)</option>
+              <option value="18">18 Bulan</option>
+              <option value="24">24 Bulan (2 Tahun)</option>
+              <option value="36">36 Bulan (3 Tahun)</option>
+              <option value="48">48 Bulan (4 Tahun)</option>
+              <option value="60">60 Bulan (5 Tahun)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="selectTabChannel" class="block text-xs font-semibold mb-1.5">Kanal Pembukaan Rekening</label>
+            <select id="selectTabChannel" class="field-input w-full px-3 text-xs font-semibold">
+              <option value="tring" selected>Aplikasi Tring! by Pegadaian (Gratis Admin &amp; Thn ke-1)</option>
+              <option value="outlet">Outlet / Cabang (Admin Rp 10.000 + Kelola Rp 30.000/thn)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="rangeTabGrowth" class="text-xs font-semibold">Asumsi Kenaikan Harga Emas</label>
+              <span id="tabGrowthLabel" class="text-xs font-bold tabular-nums" style="color: var(--accent);">10% / thn</span>
+            </div>
+            <input id="rangeTabGrowth" type="range" min="0" max="20" step="1" value="10" class="w-full" />
+            <div class="flex justify-between text-xs text-muted mt-0.5 tabular-nums">
+              <span>0% (Tetap)</span>
+              <span>10%</span>
+              <span>20%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+          <div class="surface-card p-5">
+            <div class="mb-4">
+              <h3 class="font-editorial text-lg font-bold">Pertumbuhan Saldo &amp; Nilai Tabungan Emas</h3>
+              <p class="text-xs text-muted mt-0.5">Perbandingan akumulasi setoran tunai terhadap estimasi nilai jual (buyback) saldo emas Anda.</p>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="tabunganChart" aria-label="Grafik pertumbuhan nilai Tabungan Emas Pegadaian" role="img"></canvas>
+            </div>
+          </div>
+
+          <div class="surface-card p-5 space-y-4">
+            <div class="border-b pb-3" style="border-color: var(--border-main);">
+              <h3 class="font-editorial text-lg font-bold">Bandingkan: Tabungan Emas vs Cicil Emas Pegadaian</h3>
+              <p id="tabCompareSubtitle" class="text-xs text-muted mt-0.5">Perbandingan langsung untuk jumlah emas dan durasi yang sama.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs tabular-nums">
+              <div class="surface-subtle p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-sm">Tabungan Emas (Nabung Rutin)</strong>
+                  <span class="tag-accent px-2 py-0.5 font-semibold">Tanpa Margin</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">Setoran per Bulan</span>
+                  <strong id="cmpTabMonthly">Rp 0</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">Biaya Pengelolaan + Admin</span>
+                  <strong id="cmpTabFees">Rp 0</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">Total Dana Dikeluarkan</span>
+                  <strong id="cmpTabTotal">Rp 0</strong>
+                </div>
+                <p class="text-muted pt-2 border-t" style="border-color: var(--border-main);">
+                  Cocok jika harga emas stabil atau turun, modal fleksibel mulai Rp 10.000, saldo bisa dicairkan kapan saja. Namun harga beli mengikuti pasar setiap bulan.
+                </p>
+              </div>
+
+              <div class="surface-subtle p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-sm">Cicil Emas Pegadaian (Galeri 24)</strong>
+                  <span class="tag-accent px-2 py-0.5 font-semibold">Harga Terkunci</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">DP 15% + Admin Rp 50.000</span>
+                  <strong id="cmpCicilUpfront">Rp 0</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">Angsuran per Bulan</span>
+                  <strong id="cmpCicilMonthly">Rp 0</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-muted">Total Dana Dikeluarkan</span>
+                  <strong id="cmpCicilTotal">Rp 0</strong>
+                </div>
+                <p class="text-muted pt-2 border-t" style="border-color: var(--border-main);">
+                  Cocok jika mengantisipasi lonjakan harga emas karena harga fisik terkunci di hari akad, dengan konsekuensi tarif sewa modal 0,92%/bulan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: JADWAL & PROYEKSI -->
+    <section id="viewSchedule" role="tabpanel" aria-labelledby="tabSchedule" class="hidden space-y-6">
+      <div class="surface-card p-5">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b pb-4" style="border-color: var(--border-main);">
+          <div>
+            <h2 class="font-editorial text-lg font-bold">Jadwal Angsuran &amp; Proyeksi Nilai Emas</h2>
+            <p class="text-xs text-muted mt-0.5">Simulasi arus kas bulanan dan estimasi selisih nilai buyback saat lunas.</p>
+          </div>
+          <div class="flex flex-wrap items-end gap-4">
+            <div>
+              <label for="selectScheduleProvider" class="block text-xs font-semibold mb-1">Pilih Penyedia</label>
+              <select id="selectScheduleProvider" class="field-input px-3 text-xs font-semibold"></select>
+            </div>
+            <div class="w-52">
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="rangeGrowth">Asumsi Kenaikan Emas</label>
+                <span id="growthRateLabel" class="tabular-nums font-bold" style="color: var(--accent);">10% / thn</span>
+              </div>
+              <input id="rangeGrowth" type="range" min="0" max="20" step="1" value="10" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+          <div class="surface-subtle p-4">
+            <span class="text-xs text-muted font-semibold block">Total Dana Dikeluarkan (DP + Cicilan + Admin)</span>
+            <div id="projTotalCost" class="tabular-nums text-lg font-bold mt-1">Rp 0</div>
+          </div>
+          <div class="surface-subtle p-4">
+            <span class="text-xs text-muted font-semibold block">Estimasi Nilai Buyback Saat Lunas</span>
+            <div id="projFutureValue" class="tabular-nums text-lg font-bold mt-1" style="color: var(--accent);">Rp 0</div>
+            <div id="projFutureNote" class="text-xs text-muted mt-0.5">Asumsi +10%/tahun</div>
+          </div>
+          <div id="projNetCard" class="rounded-md p-4" style="background-color: var(--positive-soft); border: 1px solid var(--positive-border);">
+            <span class="text-xs font-semibold block">Proyeksi Selisih Bersih</span>
+            <div id="projNetGain" class="tabular-nums text-lg font-bold mt-1" style="color: var(--positive);">Rp 0</div>
+            <div id="projNetPercent" class="text-xs text-muted mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="text-sm font-bold mb-3">Kurva Akumulasi Pembayaran vs Estimasi Nilai Emas</h3>
+          <div class="relative h-72 w-full">
+            <canvas id="projectionChart" aria-label="Grafik proyeksi akumulasi pembayaran dibanding estimasi nilai emas" role="img"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-editorial text-lg font-bold">Rincian Angsuran per Bulan</h3>
+          <span id="scheduleMetaBadge" class="tag-accent text-xs font-semibold px-2.5 py-1">12 Bulan</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-strong); background-color: var(--bg-subtle);">
+                <th scope="col" class="py-3 px-3 font-semibold">Bulan</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Pokok</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Margin / Sewa Modal</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Total Angsuran</th>
+                <th scope="col" class="py-3 px-3 font-semibold text-right">Sisa Pokok</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DAFTAR HARGA HARI INI -->
+    <section id="viewPrices" role="tabpanel" aria-labelledby="tabPrices" class="hidden space-y-6">
+      <div class="surface-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Tabungan Emas Pegadaian (Digital)</span>
+          <div class="text-sm sm:text-base font-bold tabular-nums mt-0.5">
+            Beli: <span id="priceStripTabBuy" style="color: var(--accent);">Rp 22.860 / 0,01 gr</span>
+            <span class="mx-2 text-muted">|</span>
+            Buyback: <span id="priceStripTabSell">Rp 22.120 / 0,01 gr</span>
+          </div>
+          <p class="text-xs text-muted mt-0.5">Setara <span id="priceStripTabGram" class="tabular-nums font-semibold">Rp 2.286.000/gr</span> beli dan <span id="priceStripTabSellGram" class="tabular-nums font-semibold">Rp 2.212.000/gr</span> buyback.</p>
+        </div>
+        <button id="btnGoToTabungan" type="button" class="btn-primary px-4 text-xs shrink-0">
+          Simulasikan Tabungan
+        </button>
+      </div>
+
+      <div class="surface-card p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-editorial text-lg font-bold">Daftar Harga Emas Batangan Hari Ini</h2>
+            <p id="priceTableSubtitle" class="text-xs text-muted mt-0.5">Acuan resmi 14 Desember 2026 (otomatis membaca prices.json saat di-hosting).</p>
+          </div>
+          <div id="priceBrandFilter" class="flex flex-wrap gap-2" role="group" aria-label="Filter merek emas">
+            <button type="button" data-brand="antam_lm" class="price-brand-btn px-3.5 text-xs font-semibold chip-active">Antam LM</button>
+            <button type="button" data-brand="antam_pegadaian" class="price-brand-btn px-3.5 text-xs font-semibold chip-inactive">Antam Pegadaian</button>
+            <button type="button" data-brand="galeri24" class="price-brand-btn px-3.5 text-xs font-semibold chip-inactive">Galeri 24</button>
+            <button type="button" data-brand="ubs" class="price-brand-btn px-3.5 text-xs font-semibold chip-inactive">UBS</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border-strong); background-color: var(--bg-subtle);">
+                <th scope="col" class="py-3 px-3 font-semibold">Berat</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Harga Jual</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Harga / Gram</th>
+                <th scope="col" class="py-3 px-3 font-semibold">Harga Buyback</th>
+                <th scope="col" class="py-3 px-3 font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="surface-subtle p-4 text-xs space-y-1.5">
+        <h3 class="font-bold text-sm">Cara Kerja Auto-Update 09:00 WIB</h3>
+        <p class="text-muted">
+          Saat di-hosting bersama GitHub Actions (lihat <code>README.md</code>), berkas <code>prices.json</code> diperbarui otomatis setiap hari pukul <strong>09:00 WIB</strong> langsung dari situs resmi Galeri 24/Pegadaian dan Logam Mulia Antam, lalu dibaca otomatis oleh halaman ini. Jika <code>prices.json</code> tidak ditemukan (misal dibuka lokal tanpa server), aplikasi otomatis memakai sinkronisasi Spot XAU/IDR.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t mt-8" style="border-color: var(--border-main); background-color: var(--bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-muted">
+      <p>Acuan data resmi: Logam Mulia Antam, Pegadaian / Galeri 24, BCA Syariah, BSI, CIMB Niaga Syariah. Angka bersifat simulasi dan dapat berbeda saat akad.</p>
+      <p class="shrink-0">Arah desain: Editorial Bullion Ledger (ENERGY 2 / RHYTHM 2 / MOTION 1)</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    const BASELINE_DATE = '14 Des 2026';
+    const BASELINE_SPOT_IDR_PER_GRAM = 2199884;
+    const TROY_OUNCE_IN_GRAMS = 31.1034768;
+
+    const TABUNGAN_EMAS_BASELINE = {
+      buyPer001g: 22860,
+      sellPer001g: 22120,
+      annualManagementFee: 30000,
+      outletOpenFee: 10000
+    };
+
+    const BRAND_CATALOG = {
+      antam_lm: {
+        id: 'antam_lm',
+        name: 'Antam (Logam Mulia Resmi)',
+        shortName: 'Antam LM',
+        buybackRatioFallback: 0.885,
+        denominations: [
+          { gram: 0.5, price: 1297500, buyback: null },
+          { gram: 1, price: 2495000, buyback: null },
+          { gram: 2, price: 4930000, buyback: null },
+          { gram: 3, price: 7370000, buyback: null },
+          { gram: 5, price: 12250000, buyback: null },
+          { gram: 10, price: 24445000, buyback: null },
+          { gram: 25, price: 60987000, buyback: null },
+          { gram: 1000, price: 2435600000, buyback: null }
+        ]
+      },
+      antam_pegadaian: {
+        id: 'antam_pegadaian',
+        name: 'Antam (Pegadaian)',
+        shortName: 'Antam Pegadaian',
+        buybackRatioFallback: 0.87,
+        denominations: [
+          { gram: 0.5, price: 1318000, buyback: 1102000 },
+          { gram: 1, price: 2533000, buyback: 2204000 },
+          { gram: 2, price: 5004000, buyback: 4408000 },
+          { gram: 3, price: 7481000, buyback: 6612000 },
+          { gram: 5, price: 12434000, buyback: 11021000 },
+          { gram: 10, price: 24812000, buyback: 22043000 },
+          { gram: 25, price: 61902000, buyback: 54836000 },
+          { gram: 50, price: 123724000, buyback: 109672000 },
+          { gram: 100, price: 247368000, buyback: 219345000 }
+        ]
+      },
+      galeri24: {
+        id: 'galeri24',
+        name: 'Galeri 24 (Pegadaian)',
+        shortName: 'Galeri 24',
+        buybackRatioFallback: 0.94,
+        denominations: [
+          { gram: 0.5, price: 1241000, buyback: 1112000 },
+          { gram: 1, price: 2366000, buyback: 2228000 },
+          { gram: 2, price: 4673000, buyback: 4448000 },
+          { gram: 5, price: 11598000, buyback: 11120000 },
+          { gram: 10, price: 23133000, buyback: 22241000 },
+          { gram: 25, price: 57521000, buyback: 55329000 },
+          { gram: 50, price: 114951000, buyback: 110659000 },
+          { gram: 100, price: 229789000, buyback: 221319000 },
+          { gram: 250, price: 573060000, buyback: 550560000 },
+          { gram: 500, price: 1146119000, buyback: 1101120000 },
+          { gram: 1000, price: 2292237000, buyback: 2202241000 }
+        ]
+      },
+      ubs: {
+        id: 'ubs',
+        name: 'UBS (Pegadaian)',
+        shortName: 'UBS',
+        buybackRatioFallback: 0.92,
+        denominations: [
+          { gram: 0.5, price: 1291000, buyback: 1102000 },
+          { gram: 1, price: 2389000, buyback: 2204000 },
+          { gram: 2, price: 4739000, buyback: 4408000 },
+          { gram: 5, price: 11711000, buyback: 11021000 },
+          { gram: 10, price: 23299000, buyback: 22043000 },
+          { gram: 25, price: 58132000, buyback: 54836000 },
+          { gram: 50, price: 116024000, buyback: 109672000 },
+          { gram: 100, price: 231958000, buyback: 219345000 },
+          { gram: 250, price: 579723000, buyback: 546733000 },
+          { gram: 500, price: 1158085000, buyback: 1093466000 }
+        ]
+      }
+    };
+
+    const INITIAL_BRAND_SNAPSHOT = JSON.parse(JSON.stringify(BRAND_CATALOG));
+    const INITIAL_TABUNGAN_SNAPSHOT = { ...TABUNGAN_EMAS_BASELINE };
+
+    const DEFAULT_PROVIDERS = [
+      {
+        id: 'pegadaian',
+        name: 'Pegadaian Cicil Emas',
+        product: 'Personal (Sewa Modal Tetap)',
+        minDpPct: 15,
+        rateType: 'pegadaian_taksiran',
+        rate: 0.92,
+        rateUnitLabel: '% / bln (dr nilai emas)',
+        adminType: 'flat',
+        adminValue: 50000,
+        tenors: [3, 6, 12, 18, 24, 36],
+        supportedBrands: ['galeri24', 'antam_pegadaian', 'ubs', 'antam_lm'],
+        minGram: 0.5,
+        notes: 'Tarif sewa modal 0,92%/bln dari taksiran emas (maks 11,04%/thn). Biaya admin Rp 50.000 di awal.'
+      },
+      {
+        id: 'bca_syariah',
+        name: 'BCA Syariah Emas iB',
+        product: 'Murabahah (Anuitas Efektif)',
+        minDpPct: 10,
+        rateType: 'effective_annual',
+        rate: 9.75,
+        rateUnitLabel: '% efektif / thn',
+        adminType: 'flat',
+        adminValue: 200000,
+        tenors: [12, 24, 36, 48, 60],
+        supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
+        minGram: 5,
+        notes: 'Margin setara 9,75% efektif/tahun. DP min 10%, tenor 1-5 tahun, biaya admin Rp 200.000/pengajuan.'
+      },
+      {
+        id: 'bsi_reguler',
+        name: 'BSI Cicil Emas (Reguler)',
+        product: 'Murabahah (BYOND / Cabang)',
+        minDpPct: 20,
+        rateType: 'effective_annual',
+        rate: 8.75,
+        rateUnitLabel: '% efektif / thn',
+        adminType: 'percent_principal',
+        adminValue: 1,
+        tenors: [12, 24, 36, 48, 60],
+        supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
+        minGram: 5,
+        notes: 'DP min 20%, biaya admin 1% dari plafon pembiayaan, tenor 1-5 tahun (plafon s.d. Rp 150 jt).'
+      },
+      {
+        id: 'bsi_payroll',
+        name: 'BSI Cicil Emas (Payroll)',
+        product: 'Khusus Payroll BYOND by BSI',
+        minDpPct: 0,
+        rateType: 'effective_annual',
+        rate: 8.75,
+        rateUnitLabel: '% efektif / thn',
+        adminType: 'flat',
+        adminValue: 0,
+        tenors: [12, 24, 36, 48, 60],
+        supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
+        minGram: 5,
+        notes: 'Program Payroll BSI: DP mulai 0%, spesial margin 8,75%/thn, bebas biaya admin (plafon s.d. Rp 350 jt).'
+      },
+      {
+        id: 'cimb_syariah',
+        name: 'CIMB Niaga Syariah',
+        product: 'Gold X-TRA (Tanpa Jaminan)',
+        minDpPct: 0,
+        rateType: 'flat_monthly_principal',
+        rate: 0.88,
+        rateUnitLabel: '% flat / bln',
+        adminType: 'flat',
+        adminValue: 0,
+        tenors: [12, 24, 36, 48, 60],
+        supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24', 'ubs'],
+        minGram: 1,
+        notes: 'DP 0%, bebas biaya admin, tanpa jaminan (emas fisik langsung diterima nasabah). Margin mulai 0,88% flat/bln.'
+      }
+    ];
+
+    const state = {
+      theme: 'light',
+      activeTab: 'calc',
+      brand: 'antam_lm',
+      gram: 10,
+      qty: 1,
+      tenor: 12,
+      dpPct: 15,
+      sortBy: 'total',
+      eligibleOnly: false,
+      manualPriceMode: false,
+      manualPricePerGram: 2495000,
+      priceTableBrand: 'antam_lm',
+      selectedScheduleProvider: 'pegadaian',
+      goldGrowthPct: 10,
+      tabungan: {
+        mode: 'monthly',
+        monthlyAmount: 1000000,
+        targetGrams: 10,
+        months: 12,
+        channel: 'tring',
+        growthPct: 10
+      },
+      liveSync: {
+        status: 'baseline', // 'official_json' | 'live' | 'baseline' | 'syncing' | 'error'
+        spotIdrPerGram: BASELINE_SPOT_IDR_PER_GRAM,
+        multiplier: 1,
+        updatedAt: BASELINE_DATE,
+        sourceLabel: 'Acuan 14 Des 2026'
+      },
+      customRates: {}
+    };
+
+    DEFAULT_PROVIDERS.forEach(p => { state.customRates[p.id] = p.rate; });
+
+    let comparisonChartInstance = null;
+    let projectionChartInstance = null;
+    let tabunganChartInstance = null;
+
+    const fmtIDR = (num) => {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return 'Rp ' + safe.toLocaleString('id-ID');
+    };
+
+    const fmtGram = (g) => (Number.isInteger(g) ? `${g} gr` : `${String(g).replace('.', ',')} gr`);
+    const fmtGramPrecise = (g) => `${(Number.isFinite(g) ? g : 0).toFixed(4).replace('.', ',')} gr`;
+    const getCssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+    const showToast = (msg, type = 'info') => {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'background-color: #064e3b; color: #ecfdf5; border: 1px solid #059669;',
+        error: 'background-color: #7f1d1d; color: #fef2f2; border: 1px solid #dc2626;',
+        info: 'background-color: #1c1917; color: #faf8f4; border: 1px solid #57534e;'
+      };
+      toast.className = 'toast-item pointer-events-auto px-4 py-2.5 text-xs font-semibold max-w-xs';
+      toast.setAttribute('style', styles[type] || styles.info);
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    };
+
+    const applyTheme = (themeName) => {
+      state.theme = themeName === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const label = document.getElementById('themeToggleLabel');
+      if (label) label.textContent = state.theme === 'dark' ? 'Terang' : 'Gelap';
+      try { localStorage.setItem('gold_calc_theme_v1', state.theme); } catch (e) {}
+      renderCalculationViews();
+      renderTabunganView();
+    };
+
+    const getTodayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    // Priority 1: Load exact official scraped ./prices.json (updated 09:00 WIB by GitHub Actions)
+    // Priority 2: Fallback to live global Spot XAU/IDR scaling
+    async function syncLiveGoldPrice(manualTrigger = false) {
+      state.liveSync.status = 'syncing';
+      document.getElementById('syncLoadingBar').classList.remove('hidden');
+      document.getElementById('syncErrorBanner').classList.add('hidden');
+      updateSyncHeaderUI();
+
+      // 1. Try ./prices.json first
+      try {
+        const res = await fetch(`./prices.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.brands) {
+            Object.keys(BRAND_CATALOG).forEach(k => {
+              if (Array.isArray(json.brands[k]) && json.brands[k].length > 0) {
+                BRAND_CATALOG[k].denominations = json.brands[k];
+              }
+            });
+            if (json.tabungan_emas && json.tabungan_emas.buy_per_001g && json.tabungan_emas.sell_per_001g) {
+              TABUNGAN_EMAS_BASELINE.buyPer001g = json.tabungan_emas.buy_per_001g;
+              TABUNGAN_EMAS_BASELINE.sellPer001g = json.tabungan_emas.sell_per_001g;
+            }
+            const spot = typeof json.spot_idr_per_gram === 'number' && json.spot_idr_per_gram > 0
+              ? json.spot_idr_per_gram
+              : BASELINE_SPOT_IDR_PER_GRAM;
+            state.liveSync = {
+              status: 'official_json',
+              spotIdrPerGram: spot,
+              multiplier: 1, // prices.json already holds exact official scraped prices
+              updatedAt: json.updated_at || getTodayKey(),
+              sourceLabel: json.source_label || 'Resmi Pegadaian & Antam (Auto-Update)'
+            };
+            document.getElementById('syncLoadingBar').classList.add('hidden');
+            updateSyncHeaderUI();
+            renderAll();
+            if (manualTrigger) {
+              showToast(`Harga resmi diperbarui dari prices.json (${state.liveSync.updatedAt}).`, 'success');
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback to Spot XAU/IDR if prices.json is unavailable
+      }
+
+      // 2. Fallback: Spot XAU/IDR public API
+      const endpoints = [
+        'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json',
+        'https://latest.currency-api.pages.dev/v1/currencies/xau.json'
+      ];
+
+      let fetchedData = null;
+      for (const url of endpoints) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && json.xau && typeof json.xau.idr === 'number' && json.xau.idr > 0) {
+            fetchedData = json;
+            break;
+          }
+        } catch (err) {
+          clearTimeout(timer);
+        }
+      }
+
+      document.getElementById('syncLoadingBar').classList.add('hidden');
+
+      if (fetchedData) {
+        const spotPerGram = fetchedData.xau.idr / TROY_OUNCE_IN_GRAMS;
+        const multiplier = spotPerGram / BASELINE_SPOT_IDR_PER_GRAM;
+        const dateLabel = fetchedData.date || getTodayKey();
+        state.liveSync = {
+          status: 'live',
+          spotIdrPerGram: spotPerGram,
+          multiplier: multiplier,
+          updatedAt: dateLabel,
+          sourceLabel: 'Live Spot XAU/IDR'
+        };
+        if (manualTrigger) {
+          showToast(`Harga diperbarui via Spot XAU/IDR (${fmtIDR(spotPerGram)}/gr).`, 'success');
+        }
+      } else {
+        state.liveSync.status = 'error';
+        document.getElementById('syncErrorBanner').classList.remove('hidden');
+        if (manualTrigger) {
+          showToast('Gagal mengambil harga live. Menggunakan acuan resmi 14 Des 2026.', 'error');
+        }
+      }
+
+      updateSyncHeaderUI();
+      renderAll();
+    }
+
+    function resetToBaseline() {
+      Object.keys(BRAND_CATALOG).forEach(k => {
+        BRAND_CATALOG[k].denominations = JSON.parse(JSON.stringify(INITIAL_BRAND_SNAPSHOT[k].denominations));
+      });
+      TABUNGAN_EMAS_BASELINE.buyPer001g = INITIAL_TABUNGAN_SNAPSHOT.buyPer001g;
+      TABUNGAN_EMAS_BASELINE.sellPer001g = INITIAL_TABUNGAN_SNAPSHOT.sellPer001g;
+
+      state.liveSync = {
+        status: 'baseline',
+        spotIdrPerGram: BASELINE_SPOT_IDR_PER_GRAM,
+        multiplier: 1,
+        updatedAt: BASELINE_DATE,
+        sourceLabel: 'Acuan 14 Des 2026'
+      };
+      state.manualPriceMode = false;
+      document.getElementById('toggleManualPrice').checked = false;
+      document.getElementById('manualPriceBox').classList.add('hidden');
+      document.getElementById('syncErrorBanner').classList.add('hidden');
+      showToast('Dikembalikan ke harga resmi acuan 14 Desember 2026.', 'info');
+      updateSyncHeaderUI();
+      renderAll();
+    }
+
+    function updateSyncHeaderUI() {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncStatusLabel');
+      const spotEl = document.getElementById('headerSpotPrice');
+      const deltaEl = document.getElementById('headerSpotDelta');
+      const tsEl = document.getElementById('syncTimestamp');
+      const btn = document.getElementById('btnSyncLive');
+
+      const pctDelta = ((state.liveSync.spotIdrPerGram / BASELINE_SPOT_IDR_PER_GRAM) - 1) * 100;
+      const deltaSign = pctDelta > 0 ? '+' : '';
+      spotEl.textContent = `${fmtIDR(state.liveSync.spotIdrPerGram)}/gr`;
+      deltaEl.textContent = `(${deltaSign}${pctDelta.toFixed(2).replace('.', ',')}%)`;
+      deltaEl.className = `ml-1 font-semibold ${pctDelta >= 0 ? 'text-emerald-300' : 'text-red-300'}`;
+      tsEl.textContent = `Diperbarui: ${state.liveSync.updatedAt}`;
+
+      if (state.liveSync.status === 'syncing') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300';
+        label.textContent = 'Menyinkronkan...';
+        btn.disabled = true;
+      } else if (state.liveSync.status === 'official_json') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        label.textContent = 'Resmi Auto-Update (09:00 WIB)';
+        btn.disabled = false;
+      } else if (state.liveSync.status === 'live') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        label.textContent = 'Tersinkronisasi Live Spot';
+        btn.disabled = false;
+      } else if (state.liveSync.status === 'error') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
+        label.textContent = 'Mode Offline (Acuan 14 Des 2026)';
+        btn.disabled = false;
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        label.textContent = 'Acuan 14 Des 2026';
+        btn.disabled = false;
+      }
+    }
+
+    function getAdjustedTabunganRates() {
+      const mult = state.liveSync.multiplier;
+      const buyPer001g = Math.round((TABUNGAN_EMAS_BASELINE.buyPer001g * mult) / 10) * 10;
+      const sellPer001g = Math.round((TABUNGAN_EMAS_BASELINE.sellPer001g * mult) / 10) * 10;
+      return { buyPer001g, sellPer001g, buyPerGram: buyPer001g * 100, sellPerGram: sellPer001g * 100 };
+    }
+
+    function getAdjustedDenomination(brandId, gram) {
+      const brand = BRAND_CATALOG[brandId];
+      const denom = brand.denominations.find(d => d.gram === gram) || brand.denominations[0];
+      const mult = state.liveSync.multiplier;
+      const adjustedPrice = mult === 1 ? denom.price : Math.round((denom.price * mult) / 1000) * 1000;
+      const adjustedBuyback = denom.buyback
+        ? (mult === 1 ? denom.buyback : Math.round((denom.buyback * mult) / 1000) * 1000)
+        : Math.round((adjustedPrice * brand.buybackRatioFallback) / 1000) * 1000;
+      return { gram: denom.gram, price: adjustedPrice, buyback: adjustedBuyback, isExactBuyback: denom.buyback !== null };
+    }
+
+    function getCurrentGoldTotals() {
+      const brand = BRAND_CATALOG[state.brand];
+      const qty = Math.max(1, Math.min(50, parseInt(state.qty, 10) || 1));
+      const totalGrams = state.gram * qty;
+
+      if (state.manualPriceMode) {
+        const perGram = Math.max(100000, parseFloat(state.manualPricePerGram) || 2495000);
+        const unitPrice = Math.round(perGram * state.gram);
+        const totalPrice = unitPrice * qty;
+        const totalBuyback = Math.round(totalPrice * brand.buybackRatioFallback);
+        return { unitPrice, totalPrice, totalBuyback, totalGrams, qty, isExactBuyback: false };
+      }
+
+      const denom = getAdjustedDenomination(state.brand, state.gram);
+      return {
+        unitPrice: denom.price,
+        totalPrice: denom.price * qty,
+        totalBuyback: denom.buyback * qty,
+        totalGrams,
+        qty,
+        isExactBuyback: denom.isExactBuyback
+      };
+    }
+
+    function calculateProviderOffer(provider, totalPrice, totalGrams, customTenor = null, customDp = null) {
+      const rate = state.customRates[provider.id] !== undefined ? state.customRates[provider.id] : provider.rate;
+      const requestedDp = customDp !== null ? customDp : state.dpPct;
+      const effectiveDpPct = Math.max(requestedDp, provider.minDpPct);
+      const dpAdjusted = effectiveDpPct > requestedDp;
+
+      const targetTenor = customTenor !== null ? customTenor : state.tenor;
+      const tenorSupported = provider.tenors.includes(targetTenor);
+      const effectiveTenor = tenorSupported
+        ? targetTenor
+        : provider.tenors.reduce((prev, curr) =>
+            Math.abs(curr - targetTenor) < Math.abs(prev - targetTenor) ? curr : prev
+          );
+
+      const gramSupported = totalGrams >= provider.minGram;
+      const dpAmount = Math.round(totalPrice * (effectiveDpPct / 100));
+      const principal = Math.max(0, totalPrice - dpAmount);
+
+      let adminFee = 0;
+      if (provider.adminType === 'flat') adminFee = provider.adminValue;
+      else if (provider.adminType === 'percent_principal') adminFee = Math.round(principal * (provider.adminValue / 100));
+
+      let monthlyInstallment = 0;
+      let totalMargin = 0;
+      const schedule = [];
+
+      if (principal > 0 && effectiveTenor > 0) {
+        if (provider.rateType === 'pegadaian_taksiran') {
+          const monthlyMargin = totalPrice * (rate / 100);
+          totalMargin = Math.round(monthlyMargin * effectiveTenor);
+          monthlyInstallment = Math.round((principal + totalMargin) / effectiveTenor);
+          let remaining = principal;
+          const monthlyPrincipal = principal / effectiveTenor;
+          for (let m = 1; m <= effectiveTenor; m++) {
+            remaining = Math.max(0, remaining - monthlyPrincipal);
+            schedule.push({ month: m, principalPart: Math.round(monthlyPrincipal), marginPart: Math.round(monthlyMargin), totalPayment: monthlyInstallment, remainingPrincipal: Math.round(remaining) });
+          }
+        } else if (provider.rateType === 'flat_monthly_principal') {
+          const monthlyMargin = principal * (rate / 100);
+          totalMargin = Math.round(monthlyMargin * effectiveTenor);
+          monthlyInstallment = Math.round((principal + totalMargin) / effectiveTenor);
+          let remaining = principal;
+          const monthlyPrincipal = principal / effectiveTenor;
+          for (let m = 1; m <= effectiveTenor; m++) {
+            remaining = Math.max(0, remaining - monthlyPrincipal);
+            schedule.push({ month: m, principalPart: Math.round(monthlyPrincipal), marginPart: Math.round(monthlyMargin), totalPayment: monthlyInstallment, remainingPrincipal: Math.round(remaining) });
+          }
+        } else {
+          const r = (rate / 100) / 12;
+          if (r === 0) {
+            monthlyInstallment = Math.round(principal / effectiveTenor);
+            let remaining = principal;
+            for (let m = 1; m <= effectiveTenor; m++) {
+              remaining = Math.max(0, remaining - monthlyInstallment);
+              schedule.push({ month: m, principalPart: monthlyInstallment, marginPart: 0, totalPayment: monthlyInstallment, remainingPrincipal: Math.round(remaining) });
+            }
+          } else {
+            const factor = Math.pow(1 + r, effectiveTenor);
+            const exactMonthly = principal * (r * factor) / (factor - 1);
+            monthlyInstallment = Math.round(exactMonthly);
+            totalMargin = Math.max(0, Math.round(exactMonthly * effectiveTenor - principal));
+            let remaining = principal;
+            for (let m = 1; m <= effectiveTenor; m++) {
+              const marginPart = remaining * r;
+              const principalPart = Math.min(remaining, exactMonthly - marginPart);
+              remaining = Math.max(0, remaining - principalPart);
+              schedule.push({ month: m, principalPart: Math.round(principalPart), marginPart: Math.round(marginPart), totalPayment: monthlyInstallment, remainingPrincipal: Math.round(remaining) });
+            }
+          }
+        }
+      }
+
+      const upfrontTotal = dpAmount + adminFee;
+      const totalPaid = dpAmount + adminFee + (monthlyInstallment * effectiveTenor);
+      const effectiveCostPct = totalPrice > 0 ? ((totalPaid - totalPrice) / totalPrice) * 100 : 0;
+
+      return { provider, rate, effectiveDpPct, dpAdjusted, dpAmount, principal, adminFee, upfrontTotal, effectiveTenor, tenorSupported, gramSupported, monthlyInstallment, totalMargin, totalPaid, effectiveCostPct, schedule };
+    }
+
+    function renderWeightChips() {
+      const container = document.getElementById('weightChips');
+      const brand = BRAND_CATALOG[state.brand];
+      const availableGrams = brand.denominations.map(d => d.gram);
+      if (!availableGrams.includes(state.gram)) {
+        state.gram = availableGrams.includes(10) ? 10 : availableGrams[0];
+      }
+      container.innerHTML = '';
+      brand.denominations.forEach(d => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = d.gram === state.gram;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = `px-2 text-xs font-bold tabular-nums transition ${isActive ? 'chip-active' : 'chip-inactive'}`;
+        btn.textContent = fmtGram(d.gram);
+        btn.addEventListener('click', () => { state.gram = d.gram; renderAll(); });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCustomRatesPanel() {
+      const container = document.getElementById('customRatesList');
+      container.innerHTML = '';
+      DEFAULT_PROVIDERS.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2';
+        const label = document.createElement('label');
+        label.className = 'text-xs leading-snug';
+        label.htmlFor = `rate_${p.id}`;
+        label.innerHTML = `<span class="font-semibold block">${p.name}</span><span class="text-muted">${p.rateUnitLabel}</span>`;
+        const input = document.createElement('input');
+        input.id = `rate_${p.id}`;
+        input.type = 'number';
+        input.step = '0.01';
+        input.min = '0';
+        input.max = '30';
+        input.value = state.customRates[p.id];
+        input.className = 'field-input w-24 px-2 text-xs font-bold text-right tabular-nums';
+        input.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          state.customRates[p.id] = Number.isFinite(val) && val >= 0 ? val : 0;
+          renderCalculationViews();
+        });
+        row.appendChild(label);
+        row.appendChild(input);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCalculationViews() {
+      const totals = getCurrentGoldTotals();
+      const brand = BRAND_CATALOG[state.brand];
+      document.getElementById('selectedGramPriceHint').textContent = `${fmtIDR(totals.unitPrice)} / keping`;
+      document.getElementById('dpPercentLabel').textContent = state.dpPct;
+      document.getElementById('dpAmountPreview').textContent = fmtIDR(Math.round(totals.totalPrice * (state.dpPct / 100)));
+      document.getElementById('priceModePill').textContent = state.manualPriceMode
+        ? 'Harga Manual'
+        : (state.liveSync.status === 'official_json' ? 'Resmi 09:00 WIB' : (state.liveSync.status === 'live' ? 'Live Spot' : 'Acuan 14 Des'));
+
+      const allOffers = DEFAULT_PROVIDERS.map(p => calculateProviderOffer(p, totals.totalPrice, totals.totalGrams));
+      const filteredOffers = state.eligibleOnly ? allOffers.filter(o => o.tenorSupported && o.gramSupported) : allOffers;
+      const sortedOffers = [...filteredOffers].sort((a, b) => {
+        if (state.sortBy === 'monthly') return a.monthlyInstallment - b.monthlyInstallment;
+        if (state.sortBy === 'upfront') return a.upfrontTotal - b.upfrontTotal;
+        return a.totalPaid - b.totalPaid;
+      });
+
+      const kpiPool = filteredOffers.length > 0 ? filteredOffers : allOffers;
+      const bestTotalOffer = [...kpiPool].sort((a, b) => a.totalPaid - b.totalPaid)[0];
+      const lowestMonthlyOffer = [...kpiPool].sort((a, b) => a.monthlyInstallment - b.monthlyInstallment)[0];
+
+      document.getElementById('kpiBrandBadge').textContent = brand.shortName;
+      document.getElementById('kpiGoldTotal').textContent = fmtIDR(totals.totalPrice);
+      document.getElementById('kpiGoldSub').textContent = `${fmtGram(state.gram)} x ${totals.qty} keping (Total ${fmtGram(totals.totalGrams)})`;
+      document.getElementById('kpiLowestMonthly').textContent = fmtIDR(lowestMonthlyOffer.monthlyInstallment);
+      document.getElementById('kpiLowestProvider').textContent = `${lowestMonthlyOffer.provider.name} (${lowestMonthlyOffer.effectiveTenor} bln)`;
+      document.getElementById('kpiBestTotal').textContent = fmtIDR(bestTotalOffer.totalPaid);
+      document.getElementById('kpiBestTotalSub').textContent = `${bestTotalOffer.provider.name} (+${bestTotalOffer.effectiveCostPct.toFixed(1).replace('.', ',')}% dr harga emas)`;
+      document.getElementById('kpiBuyback').textContent = fmtIDR(totals.totalBuyback);
+      const spreadPct = totals.totalPrice > 0 ? (((totals.totalPrice - totals.totalBuyback) / totals.totalPrice) * 100) : 0;
+      document.getElementById('kpiBuybackSub').textContent = totals.isExactBuyback
+        ? `Spread ${spreadPct.toFixed(1).replace('.', ',')}% (buyback resmi)`
+        : `Estimasi spread ~${spreadPct.toFixed(1).replace('.', ',')}%`;
+
+      const cardsEl = document.getElementById('providerCards');
+      cardsEl.innerHTML = '';
+
+      if (sortedOffers.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'surface-subtle p-6 text-center space-y-3';
+        empty.innerHTML = `
+          <p class="font-editorial text-base font-bold">Tidak ada penyedia yang cocok persis</p>
+          <p class="text-xs text-muted max-w-md mx-auto">
+            Kombinasi total berat <strong>${fmtGram(totals.totalGrams)}</strong> dan tenor <strong>${state.tenor} bulan</strong> berada di luar ketentuan standar sebagian penyedia.
+          </p>
+          <button id="btnResetEligibilityFilter" type="button" class="btn-primary px-4 text-xs">Tampilkan Semua Penyedia</button>
+        `;
+        cardsEl.appendChild(empty);
+        empty.querySelector('#btnResetEligibilityFilter').addEventListener('click', () => {
+          state.eligibleOnly = false;
+          document.getElementById('toggleEligibleOnly').checked = false;
+          renderCalculationViews();
+        });
+      } else {
+        sortedOffers.forEach((offer, idx) => {
+          const isBest = offer.provider.id === bestTotalOffer.provider.id;
+          const card = document.createElement('article');
+          card.className = `p-4 ${isBest ? 'provider-row-best' : 'provider-row'}`;
+          const adjustments = [];
+          if (offer.dpAdjusted) adjustments.push(`DP disesuaikan ke min. ${offer.effectiveDpPct}%`);
+          if (!offer.tenorSupported) adjustments.push(`Tenor terdekat: ${offer.effectiveTenor} bln`);
+          if (!offer.gramSupported) adjustments.push(`Min. umum ${offer.provider.minGram} gr`);
+          const adjustmentLine = adjustments.length > 0 ? `<p class="text-xs font-semibold mt-1" style="color: var(--accent);">Catatan penyesuaian: ${adjustments.join(' | ')}</p>` : '';
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold tabular-nums text-muted">0${idx + 1}</span>
+                  <h3 class="text-sm sm:text-base font-bold">${offer.provider.name}</h3>
+                  ${isBest ? '<span class="tag-best text-xs font-bold px-2 py-0.5">Paling Hemat</span>' : ''}
+                </div>
+                <p class="text-xs text-muted mt-0.5">${offer.provider.product} | Tarif: <strong>${String(offer.rate).replace('.', ',')}${offer.provider.rateUnitLabel}</strong></p>
+                ${adjustmentLine}
+              </div>
+              <div class="sm:text-right">
+                <span class="text-xs text-muted block">Cicilan per Bulan (${offer.effectiveTenor}x)</span>
+                <div class="font-editorial tabular-nums text-xl sm:text-2xl font-bold">${fmtIDR(offer.monthlyInstallment)}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3.5 pt-3 border-t text-xs tabular-nums" style="border-color: var(--border-main);">
+              <div>
+                <span class="text-muted block">Bayar Awal (DP + Admin)</span>
+                <strong class="block mt-0.5">${fmtIDR(offer.upfrontTotal)}</strong>
+                <span class="text-muted block">DP ${offer.effectiveDpPct}% + Adm ${fmtIDR(offer.adminFee)}</span>
+              </div>
+              <div>
+                <span class="text-muted block">Pokok Pembiayaan</span>
+                <strong class="block mt-0.5">${fmtIDR(offer.principal)}</strong>
+              </div>
+              <div>
+                <span class="text-muted block">Total Margin / Biaya</span>
+                <strong class="block mt-0.5" style="color: var(--accent);">${fmtIDR(offer.totalMargin + offer.adminFee)}</strong>
+                <span class="text-muted block">+${offer.effectiveCostPct.toFixed(1).replace('.', ',')}% dari harga emas</span>
+              </div>
+              <div class="flex flex-col justify-between sm:items-end gap-2">
+                <div class="sm:text-right">
+                  <span class="text-muted block">Total Keseluruhan</span>
+                  <strong class="block mt-0.5">${fmtIDR(offer.totalPaid)}</strong>
+                </div>
+                <button type="button" data-schedule-provider="${offer.provider.id}" class="btn-secondary px-3 text-xs font-semibold">Lihat Jadwal</button>
+              </div>
+            </div>
+            <p class="text-xs text-muted mt-2.5">${offer.provider.notes}</p>
+          `;
+          cardsEl.appendChild(card);
+        });
+
+        cardsEl.querySelectorAll('[data-schedule-provider]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedScheduleProvider = btn.getAttribute('data-schedule-provider');
+            document.getElementById('selectScheduleProvider').value = state.selectedScheduleProvider;
+            switchTab('schedule');
+          });
+        });
+      }
+
+      renderComparisonChart(sortedOffers.length > 0 ? sortedOffers : allOffers, totals.totalPrice);
+      renderScheduleAndProjection(allOffers, totals);
+    }
+
+    function renderTabunganView() {
+      const rates = getAdjustedTabunganRates();
+      const t = state.tabungan;
+      const n = Math.max(1, parseInt(t.months, 10) || 12);
+      const growthAnnual = (parseFloat(t.growthPct) || 0) / 100;
+      const years = Math.ceil(n / 12);
+      const openFee = t.channel === 'outlet' ? TABUNGAN_EMAS_BASELINE.outletOpenFee : 0;
+      const paidFeeYears = t.channel === 'tring' ? Math.max(0, years - 1) : years;
+      const totalFees = openFee + (paidFeeYears * TABUNGAN_EMAS_BASELINE.annualManagementFee);
+
+      let monthlyDeposit = Math.max(10000, parseFloat(t.monthlyAmount) || 1000000);
+      if (t.mode === 'target') {
+        const targetG = Math.max(0.1, parseFloat(t.targetGrams) || 10);
+        let invPriceSum = 0;
+        for (let m = 0; m < n; m++) {
+          invPriceSum += (1 / (rates.buyPerGram * Math.pow(1 + growthAnnual, m / 12)));
+        }
+        monthlyDeposit = invPriceSum > 0 ? Math.round(targetG / invPriceSum) : 0;
+      }
+
+      let cumulativeGrams = 0;
+      let cumulativeCash = openFee;
+      const labels = ['Mulai'];
+      const cashSeries = [openFee];
+      const valueSeries = [0];
+
+      for (let m = 1; m <= n; m++) {
+        const buyPriceM = rates.buyPerGram * Math.pow(1 + growthAnnual, (m - 1) / 12);
+        const sellPriceM = rates.sellPerGram * Math.pow(1 + growthAnnual, m / 12);
+        cumulativeGrams += monthlyDeposit / buyPriceM;
+        cumulativeCash += monthlyDeposit;
+        if (m % 12 === 0 && (t.channel === 'outlet' || (m / 12) >= 2)) {
+          cumulativeCash += TABUNGAN_EMAS_BASELINE.annualManagementFee;
+        }
+        labels.push(`Bln ${m}`);
+        cashSeries.push(Math.round(cumulativeCash));
+        valueSeries.push(Math.round(cumulativeGrams * sellPriceM));
+      }
+
+      const finalBuybackValue = Math.round(cumulativeGrams * rates.sellPerGram * Math.pow(1 + growthAnnual, n / 12));
+      const totalCost = Math.round((monthlyDeposit * n) + totalFees);
+      const netGain = finalBuybackValue - totalCost;
+      const netPct = totalCost > 0 ? (netGain / totalCost) * 100 : 0;
+
+      document.getElementById('tabKpiGrams').textContent = fmtGramPrecise(cumulativeGrams);
+      document.getElementById('tabKpiRatesSub').textContent = `Beli: ${fmtIDR(rates.buyPer001g)}/0,01 gr | Buyback: ${fmtIDR(rates.sellPer001g)}/0,01 gr`;
+      document.getElementById('tabKpiTotalCost').textContent = fmtIDR(totalCost);
+      document.getElementById('tabKpiFeeSub').textContent = `Biaya kelola + admin: ${fmtIDR(totalFees)}`;
+      document.getElementById('tabKpiFutureValue').textContent = fmtIDR(finalBuybackValue);
+      document.getElementById('tabKpiGrowthSub').textContent = `Asumsi +${t.growthPct}%/tahun (${n} bln)`;
+      document.getElementById('tabGrowthLabel').textContent = `${t.growthPct}% / thn`;
+
+      const netEl = document.getElementById('tabKpiNetGain');
+      const netPctEl = document.getElementById('tabKpiNetPct');
+      const sign = netGain >= 0 ? '+' : '';
+      netEl.textContent = `${sign}${fmtIDR(netGain)}`;
+      netEl.setAttribute('style', `color: ${netGain >= 0 ? 'var(--positive)' : 'var(--danger)'};`);
+      netPctEl.textContent = `${sign}${netPct.toFixed(1).replace('.', ',')}% terhadap total dana`;
+
+      const galeri1g = getAdjustedDenomination('galeri24', 1).price;
+      const cicilOffer = calculateProviderOffer(DEFAULT_PROVIDERS[0], Math.round(cumulativeGrams * galeri1g), cumulativeGrams, n, 15);
+      document.getElementById('tabCompareSubtitle').textContent = `Perbandingan untuk setara ${fmtGramPrecise(cumulativeGrams)} emas selama ${n} bulan (Cicil Emas memakai tenor ${cicilOffer.effectiveTenor} bln).`;
+      document.getElementById('cmpTabMonthly').textContent = fmtIDR(monthlyDeposit);
+      document.getElementById('cmpTabFees').textContent = fmtIDR(totalFees);
+      document.getElementById('cmpTabTotal').textContent = fmtIDR(totalCost);
+      document.getElementById('cmpCicilUpfront').textContent = fmtIDR(cicilOffer.upfrontTotal);
+      document.getElementById('cmpCicilMonthly').textContent = fmtIDR(cicilOffer.monthlyInstallment);
+      document.getElementById('cmpCicilTotal').textContent = fmtIDR(cicilOffer.totalPaid);
+
+      if (typeof window.Chart === 'undefined') return;
+      const tickColor = getCssVar('--chart-tick') || '#57534e';
+      const gridColor = getCssVar('--chart-grid') || '#e7e2d8';
+      const cPrincipal = getCssVar('--chart-principal') || '#292524';
+      const cMargin = getCssVar('--chart-margin') || '#b45309';
+
+      const ctx = document.getElementById('tabunganChart').getContext('2d');
+      if (tabunganChartInstance) tabunganChartInstance.destroy();
+      tabunganChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Akumulasi Setoran + Biaya', data: cashSeries, borderColor: cPrincipal, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.2, pointRadius: n > 24 ? 0 : 3 },
+            { label: `Estimasi Nilai Buyback (+${t.growthPct}%/thn)`, data: valueSeries, borderColor: cMargin, backgroundColor: 'transparent', borderWidth: 2.5, borderDash: [5, 4], tension: 0.2, pointRadius: n > 24 ? 0 : 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtIDR(ctx.raw)}` } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 12, font: { size: 11 } } },
+            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, callback: (val) => 'Rp ' + (val / 1000000).toFixed(1) + ' jt' } }
+          }
+        }
+      });
+    }
+
+    function renderComparisonChart(offers, goldPrice) {
+      if (typeof window.Chart === 'undefined') return;
+      const ctx = document.getElementById('comparisonChart').getContext('2d');
+      const tickColor = getCssVar('--chart-tick') || '#57534e';
+      const gridColor = getCssVar('--chart-grid') || '#e7e2d8';
+      if (comparisonChartInstance) comparisonChartInstance.destroy();
+      comparisonChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: offers.map(o => o.provider.name.replace(' Cicil Emas', '')),
+          datasets: [
+            { label: 'Harga Pokok Emas', data: offers.map(() => goldPrice), backgroundColor: getCssVar('--chart-principal') || '#292524', borderRadius: 3 },
+            { label: 'Total Margin / Sewa Modal', data: offers.map(o => o.totalMargin), backgroundColor: getCssVar('--chart-margin') || '#b45309', borderRadius: 3 },
+            { label: 'Biaya Administrasi', data: offers.map(o => o.adminFee), backgroundColor: getCssVar('--chart-admin') || '#a8a29e', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtIDR(ctx.raw)}` } } },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+            y: { stacked: true, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, callback: (val) => 'Rp ' + (val / 1000000).toFixed(1) + ' jt' } }
+          }
+        }
+      });
+    }
+
+    function renderScheduleAndProjection(offers, totals) {
+      const selectEl = document.getElementById('selectScheduleProvider');
+      if (selectEl.options.length === 0) {
+        DEFAULT_PROVIDERS.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          selectEl.appendChild(opt);
+        });
+      }
+      selectEl.value = state.selectedScheduleProvider;
+      const selectedOffer = offers.find(o => o.provider.id === state.selectedScheduleProvider) || offers[0];
+      const n = selectedOffer.effectiveTenor;
+      const growthAnnual = state.goldGrowthPct / 100;
+      const futureBuybackValue = Math.round(totals.totalBuyback * Math.pow(1 + growthAnnual, n / 12));
+      const netGain = futureBuybackValue - selectedOffer.totalPaid;
+      const netPct = selectedOffer.totalPaid > 0 ? (netGain / selectedOffer.totalPaid) * 100 : 0;
+
+      document.getElementById('growthRateLabel').textContent = `${state.goldGrowthPct}% / thn`;
+      document.getElementById('projTotalCost').textContent = fmtIDR(selectedOffer.totalPaid);
+      document.getElementById('projFutureValue').textContent = fmtIDR(futureBuybackValue);
+      document.getElementById('projFutureNote').textContent = `Estimasi bulan ke-${n} (asumsi +${state.goldGrowthPct}%/thn)`;
+      const netCard = document.getElementById('projNetCard');
+      const netEl = document.getElementById('projNetGain');
+      const netPctEl = document.getElementById('projNetPercent');
+      const sign = netGain >= 0 ? '+' : '';
+      netEl.textContent = `${sign}${fmtIDR(netGain)}`;
+      netPctEl.textContent = `${sign}${netPct.toFixed(1).replace('.', ',')}% terhadap total biaya cicilan`;
+      netCard.setAttribute('style', netGain >= 0 ? 'background-color: var(--positive-soft); border: 1px solid var(--positive-border);' : 'background-color: var(--danger-soft); border: 1px solid var(--danger-border);');
+      netEl.setAttribute('style', netGain >= 0 ? 'color: var(--positive);' : 'color: var(--danger);');
+      document.getElementById('scheduleMetaBadge').textContent = `${selectedOffer.provider.name} | ${n} Bulan`;
+
+      const tbody = document.getElementById('scheduleTableBody');
+      tbody.innerHTML = '';
+      const tr0 = document.createElement('tr');
+      tr0.setAttribute('style', 'background-color: var(--accent-soft); color: var(--accent-text); border-bottom: 1px solid var(--border-main);');
+      tr0.className = 'font-semibold';
+      tr0.innerHTML = `<td class="py-2.5 px-3">Akad (Bulan 0)</td><td class="py-2.5 px-3">${fmtIDR(selectedOffer.dpAmount)} (DP ${selectedOffer.effectiveDpPct}%)</td><td class="py-2.5 px-3">${fmtIDR(selectedOffer.adminFee)} (Admin)</td><td class="py-2.5 px-3">${fmtIDR(selectedOffer.upfrontTotal)}</td><td class="py-2.5 px-3 text-right">${fmtIDR(selectedOffer.principal)}</td>`;
+      tbody.appendChild(tr0);
+
+      selectedOffer.schedule.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.setAttribute('style', 'border-bottom: 1px solid var(--border-main);');
+        tr.innerHTML = `<td class="py-2.5 px-3 font-medium">Bulan ${row.month}</td><td class="py-2.5 px-3">${fmtIDR(row.principalPart)}</td><td class="py-2.5 px-3" style="color: var(--accent);">${fmtIDR(row.marginPart)}</td><td class="py-2.5 px-3 font-semibold">${fmtIDR(row.totalPayment)}</td><td class="py-2.5 px-3 text-right text-muted">${fmtIDR(row.remainingPrincipal)}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      if (typeof window.Chart === 'undefined') return;
+      const labels = ['Akad'];
+      const cumulativeCostSeries = [selectedOffer.upfrontTotal];
+      const estimatedGoldValueSeries = [totals.totalBuyback];
+      let runningPaid = selectedOffer.upfrontTotal;
+      for (let m = 1; m <= n; m++) {
+        runningPaid += selectedOffer.monthlyInstallment;
+        labels.push(`Bln ${m}`);
+        cumulativeCostSeries.push(runningPaid);
+        estimatedGoldValueSeries.push(Math.round(totals.totalBuyback * Math.pow(1 + growthAnnual, m / 12)));
+      }
+      const tickColor = getCssVar('--chart-tick') || '#57534e';
+      const gridColor = getCssVar('--chart-grid') || '#e7e2d8';
+      const ctx = document.getElementById('projectionChart').getContext('2d');
+      if (projectionChartInstance) projectionChartInstance.destroy();
+      projectionChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Akumulasi Pembayaran', data: cumulativeCostSeries, borderColor: getCssVar('--chart-principal') || '#292524', backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.2, pointRadius: n > 24 ? 0 : 3 },
+            { label: `Estimasi Nilai Buyback (+${state.goldGrowthPct}%/thn)`, data: estimatedGoldValueSeries, borderColor: getCssVar('--chart-margin') || '#b45309', backgroundColor: 'transparent', borderWidth: 2.5, borderDash: [5, 4], tension: 0.2, pointRadius: n > 24 ? 0 : 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtIDR(ctx.raw)}` } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 12, font: { size: 11 } } },
+            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, callback: (val) => 'Rp ' + (val / 1000000).toFixed(1) + ' jt' } }
+          }
+        }
+      });
+    }
+
+    function renderPriceTable() {
+      const tabRates = getAdjustedTabunganRates();
+      document.getElementById('priceStripTabBuy').textContent = `${fmtIDR(tabRates.buyPer001g)} / 0,01 gr`;
+      document.getElementById('priceStripTabSell').textContent = `${fmtIDR(tabRates.sellPer001g)} / 0,01 gr`;
+      document.getElementById('priceStripTabGram').textContent = `${fmtIDR(tabRates.buyPerGram)}/gr`;
+      document.getElementById('priceStripTabSellGram').textContent = `${fmtIDR(tabRates.sellPerGram)}/gr`;
+
+      const brand = BRAND_CATALOG[state.priceTableBrand];
+      const tbody = document.getElementById('priceTableBody');
+      const sub = document.getElementById('priceTableSubtitle');
+      sub.textContent = state.liveSync.status === 'official_json'
+        ? `Sumber resmi prices.json (diperbarui ${state.liveSync.updatedAt}).`
+        : (state.liveSync.status === 'live'
+          ? `Tersinkronisasi otomatis dengan Spot XAU/IDR live (${state.liveSync.updatedAt}).`
+          : `Acuan resmi ${BASELINE_DATE}.`);
+
+      tbody.innerHTML = '';
+      brand.denominations.forEach(d => {
+        const adj = getAdjustedDenomination(brand.id, d.gram);
+        const perGram = Math.round(adj.price / d.gram);
+        const tr = document.createElement('tr');
+        tr.setAttribute('style', 'border-bottom: 1px solid var(--border-main);');
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-bold">${fmtGram(d.gram)}</td>
+          <td class="py-3 px-3 font-bold">${fmtIDR(adj.price)}</td>
+          <td class="py-3 px-3 text-muted">${fmtIDR(perGram)}/gr</td>
+          <td class="py-3 px-3">${adj.isExactBuyback ? fmtIDR(adj.buyback) : `${fmtIDR(adj.buyback)} <span class="text-xs text-muted">(est.)</span>`}</td>
+          <td class="py-3 px-3 text-right"><button type="button" data-sim-brand="${brand.id}" data-sim-gram="${d.gram}" class="btn-primary px-3.5 text-xs">Simulasikan</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-sim-brand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.brand = btn.getAttribute('data-sim-brand');
+          state.gram = parseFloat(btn.getAttribute('data-sim-gram'));
+          state.manualPriceMode = false;
+          document.getElementById('selectBrand').value = state.brand;
+          document.getElementById('toggleManualPrice').checked = false;
+          document.getElementById('manualPriceBox').classList.add('hidden');
+          switchTab('calc');
+          renderAll();
+          showToast(`Memuat simulasi ${BRAND_CATALOG[state.brand].shortName} ${fmtGram(state.gram)}.`, 'info');
+        });
+      });
+    }
+
+    function switchTab(tabName, moveFocus = false) {
+      state.activeTab = tabName;
+      const views = { calc: document.getElementById('viewCalc'), tabungan: document.getElementById('viewTabungan'), schedule: document.getElementById('viewSchedule'), prices: document.getElementById('viewPrices') };
+      const btns = { calc: document.getElementById('tabCalc'), tabungan: document.getElementById('tabTabungan'), schedule: document.getElementById('tabSchedule'), prices: document.getElementById('tabPrices') };
+      Object.keys(views).forEach(k => {
+        const active = k === tabName;
+        views[k].classList.toggle('hidden', !active);
+        btns[k].setAttribute('aria-selected', active ? 'true' : 'false');
+        btns[k].setAttribute('tabindex', active ? '0' : '-1');
+      });
+      if (moveFocus) btns[tabName].focus();
+      if (tabName === 'schedule') renderCalculationViews();
+      else if (tabName === 'tabungan') renderTabunganView();
+      else if (tabName === 'prices') renderPriceTable();
+    }
+
+    function renderAll() {
+      renderWeightChips();
+      renderCalculationViews();
+      renderTabunganView();
+      renderPriceTable();
+    }
+
+    function copySummaryText() {
+      const totals = getCurrentGoldTotals();
+      const brand = BRAND_CATALOG[state.brand];
+      const offers = DEFAULT_PROVIDERS.map(p => calculateProviderOffer(p, totals.totalPrice, totals.totalGrams)).sort((a, b) => a.totalPaid - b.totalPaid);
+      const text = [
+        `Simulasi Cicilan Emas: ${brand.name}`,
+        `Berat: ${fmtGram(state.gram)} x ${totals.qty} keping (Total ${fmtGram(totals.totalGrams)})`,
+        `Harga Emas: ${fmtIDR(totals.totalPrice)} (${state.liveSync.sourceLabel})`,
+        `Tenor: ${state.tenor} bulan | DP Diinginkan: ${state.dpPct}%`,
+        'Perbandingan Penyedia:',
+        ...offers.map((o, idx) => `${idx + 1}. ${o.provider.name}: ${fmtIDR(o.monthlyInstallment)}/bln (${o.effectiveTenor} bln) | DP+Admin: ${fmtIDR(o.upfrontTotal)} | Total: ${fmtIDR(o.totalPaid)}`)
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Ringkasan simulasi disalin ke clipboard.', 'success')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Ringkasan simulasi disalin ke clipboard.', 'success'); } catch (e) { showToast('Tidak dapat menyalin otomatis.', 'error'); }
+      ta.remove();
+    }
+
+    function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('gold_calc_theme_v1');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          state.theme = savedTheme;
+          document.documentElement.setAttribute('data-theme', state.theme);
+          document.getElementById('themeToggleLabel').textContent = state.theme === 'dark' ? 'Terang' : 'Gelap';
+        }
+      } catch (e) {}
+
+      const tabOrder = ['calc', 'tabungan', 'schedule', 'prices'];
+      const tabIds = { calc: 'tabCalc', tabungan: 'tabTabungan', schedule: 'tabSchedule', prices: 'tabPrices' };
+      tabOrder.forEach((key, idx) => {
+        const el = document.getElementById(tabIds[key]);
+        el.addEventListener('click', () => switchTab(key));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); switchTab(tabOrder[(idx + 1) % tabOrder.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); switchTab(tabOrder[(idx - 1 + tabOrder.length) % tabOrder.length], true); }
+          else if (e.key === 'Home') { e.preventDefault(); switchTab(tabOrder[0], true); }
+          else if (e.key === 'End') { e.preventDefault(); switchTab(tabOrder[tabOrder.length - 1], true); }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const panel = document.getElementById('customRatesPanel');
+          if (!panel.classList.contains('hidden')) {
+            panel.classList.add('hidden');
+            document.getElementById('btnToggleCustomRates').setAttribute('aria-expanded', 'false');
+            document.getElementById('customRatesStateText').textContent = 'Buka';
+          }
+        }
+      });
+
+      document.getElementById('btnSyncLive').addEventListener('click', () => syncLiveGoldPrice(true));
+      document.getElementById('btnResetBaseline').addEventListener('click', resetToBaseline);
+      document.getElementById('btnCopySummary').addEventListener('click', copySummaryText);
+      document.getElementById('btnThemeToggle').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
+      document.getElementById('btnRetrySync').addEventListener('click', () => syncLiveGoldPrice(true));
+      document.getElementById('btnDismissError').addEventListener('click', () => document.getElementById('syncErrorBanner').classList.add('hidden'));
+
+      document.getElementById('selectBrand').addEventListener('change', (e) => { state.brand = e.target.value; renderAll(); });
+      document.getElementById('inputQty').addEventListener('input', (e) => { const v = parseInt(e.target.value, 10); state.qty = Number.isFinite(v) && v >= 1 ? Math.min(50, v) : 1; renderCalculationViews(); });
+      document.getElementById('btnQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); document.getElementById('inputQty').value = state.qty; renderCalculationViews(); });
+      document.getElementById('btnQtyPlus').addEventListener('click', () => { state.qty = Math.min(50, state.qty + 1); document.getElementById('inputQty').value = state.qty; renderCalculationViews(); });
+      document.getElementById('selectTenor').addEventListener('change', (e) => { state.tenor = parseInt(e.target.value, 10) || 12; renderCalculationViews(); });
+      document.getElementById('rangeDp').addEventListener('input', (e) => { state.dpPct = parseInt(e.target.value, 10) || 0; renderCalculationViews(); });
+      document.getElementById('selectSort').addEventListener('change', (e) => { state.sortBy = e.target.value; renderCalculationViews(); });
+      document.getElementById('toggleEligibleOnly').addEventListener('change', (e) => { state.eligibleOnly = e.target.checked; renderCalculationViews(); });
+      document.getElementById('toggleManualPrice').addEventListener('change', (e) => { state.manualPriceMode = e.target.checked; document.getElementById('manualPriceBox').classList.toggle('hidden', !state.manualPriceMode); renderCalculationViews(); });
+      document.getElementById('inputManualPrice').addEventListener('input', (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v > 0) { state.manualPricePerGram = v; renderCalculationViews(); } });
+      document.getElementById('btnToggleCustomRates').addEventListener('click', () => {
+        const panel = document.getElementById('customRatesPanel');
+        const hidden = panel.classList.toggle('hidden');
+        document.getElementById('btnToggleCustomRates').setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        document.getElementById('customRatesStateText').textContent = hidden ? 'Buka' : 'Tutup';
+      });
+      document.getElementById('btnResetRates').addEventListener('click', () => { DEFAULT_PROVIDERS.forEach(p => { state.customRates[p.id] = p.rate; }); renderCustomRatesPanel(); renderCalculationViews(); showToast('Tarif margin dikembalikan ke ketentuan resmi default.', 'info'); });
+
+      const setTabMode = (mode) => {
+        state.tabungan.mode = mode;
+        const isMonthly = mode === 'monthly';
+        document.getElementById('btnTabModeMonthly').className = `text-xs font-semibold px-2 ${isMonthly ? 'chip-active' : 'chip-inactive'}`;
+        document.getElementById('btnTabModeTarget').className = `text-xs font-semibold px-2 ${!isMonthly ? 'chip-active' : 'chip-inactive'}`;
+        document.getElementById('tabMonthlyInputWrap').classList.toggle('hidden', !isMonthly);
+        document.getElementById('tabTargetInputWrap').classList.toggle('hidden', isMonthly);
+        renderTabunganView();
+      };
+      document.getElementById('btnTabModeMonthly').addEventListener('click', () => setTabMode('monthly'));
+      document.getElementById('btnTabModeTarget').addEventListener('click', () => setTabMode('target'));
+      document.getElementById('inputTabMonthly').addEventListener('input', (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 10000) { state.tabungan.monthlyAmount = v; renderTabunganView(); } });
+      document.querySelectorAll('[data-tab-preset]').forEach(btn => { btn.addEventListener('click', () => { const v = parseInt(btn.getAttribute('data-tab-preset'), 10); state.tabungan.monthlyAmount = v; document.getElementById('inputTabMonthly').value = v; renderTabunganView(); }); });
+      document.getElementById('inputTabTargetGram').addEventListener('input', (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v > 0) { state.tabungan.targetGrams = v; renderTabunganView(); } });
+      document.getElementById('selectTabMonths').addEventListener('change', (e) => { state.tabungan.months = parseInt(e.target.value, 10) || 12; renderTabunganView(); });
+      document.getElementById('selectTabChannel').addEventListener('change', (e) => { state.tabungan.channel = e.target.value; renderTabunganView(); });
+      document.getElementById('rangeTabGrowth').addEventListener('input', (e) => { state.tabungan.growthPct = parseInt(e.target.value, 10) || 0; renderTabunganView(); });
+      document.getElementById('btnGoToTabungan').addEventListener('click', () => switchTab('tabungan'));
+
+      document.getElementById('selectScheduleProvider').addEventListener('change', (e) => { state.selectedScheduleProvider = e.target.value; renderCalculationViews(); });
+      document.getElementById('rangeGrowth').addEventListener('input', (e) => { state.goldGrowthPct = parseInt(e.target.value, 10) || 0; renderCalculationViews(); });
+      document.querySelectorAll('.price-brand-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.priceTableBrand = btn.getAttribute('data-brand');
+          document.querySelectorAll('.price-brand-btn').forEach(b => {
+            const active = b.getAttribute('data-brand') === state.priceTableBrand;
+            b.className = `price-brand-btn px-3.5 text-xs font-semibold ${active ? 'chip-active' : 'chip-inactive'}`;
+          });
+          renderPriceTable();
+        });
+      });
+
+      renderCustomRatesPanel();
+      renderAll();
+      window.addEventListener('load', () => { renderCalculationViews(); renderTabunganView(); });
+      updateSyncHeaderUI();
+      syncLiveGoldPrice(false);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "updated_at": "2026-12-14 09:00 WIB",
+  "source_label": "Resmi Pegadaian & Logam Mulia (Auto-Update)",
+  "spot_idr_per_gram": 2199884,
+  "tabungan_emas": {
+    "buy_per_001g": 22860,
+    "sell_per_001g": 22120
+  },
+  "brands": {
+    "antam_lm": [
+      { "gram": 0.5, "price": 1297500, "buyback": null },
+      { "gram": 1, "price": 2495000, "buyback": null },
+      { "gram": 2, "price": 4930000, "buyback": null },
+      { "gram": 3, "price": 7370000, "buyback": null },
+      { "gram": 5, "price": 12250000, "buyback": null },
+      { "gram": 10, "price": 24445000, "buyback": null },
+      { "gram": 25, "price": 60987000, "buyback": null },
+      { "gram": 1000, "price": 2435600000, "buyback": null }
+    ],
+    "antam_pegadaian": [
+      { "gram": 0.5, "price": 1318000, "buyback": 1102000 },
+      { "gram": 1, "price": 2533000, "buyback": 2204000 },
+      { "gram": 2, "price": 5004000, "buyback": 4408000 },
+      { "gram": 3, "price": 7481000, "buyback": 6612000 },
+      { "gram": 5, "price": 12434000, "buyback": 11021000 },
+      { "gram": 10, "price": 24812000, "buyback": 22043000 },
+      { "gram": 25, "price": 61902000, "buyback": 54836000 },
+      { "gram": 50, "price": 123724000, "buyback": 109672000 },
+      { "gram": 100, "price": 247368000, "buyback": 219345000 }
+    ],
+    "galeri24": [
+      { "gram": 0.5, "price": 1241000, "buyback": 1112000 },
+      { "gram": 1, "price": 2366000, "buyback": 2228000 },
+      { "gram": 2, "price": 4673000, "buyback": 4448000 },
+      { "gram": 5, "price": 11598000, "buyback": 11120000 },
+      { "gram": 10, "price": 23133000, "buyback": 22241000 },
+      { "gram": 25, "price": 57521000, "buyback": 55329000 },
+      { "gram": 50, "price": 114951000, "buyback": 110659000 },
+      { "gram": 100, "price": 229789000, "buyback": 221319000 },
+      { "gram": 250, "price": 573060000, "buyback": 550560000 },
+      { "gram": 500, "price": 1146119000, "buyback": 1101120000 },
+      { "gram": 1000, "price": 2292237000, "buyback": 2202241000 }
+    ],
+    "ubs": [
+      { "gram": 0.5, "price": 1291000, "buyback": 1102000 },
+      { "gram": 1, "price": 2389000, "buyback": 2204000 },
+      { "gram": 2, "price": 4739000, "buyback": 4408000 },
+      { "gram": 5, "price": 11711000, "buyback": 11021000 },
+      { "gram": 10, "price": 23299000, "buyback": 22043000 },
+      { "gram": 25, "price": 58132000, "buyback": 54836000 },
+      { "gram": 50, "price": 116024000, "buyback": 109672000 },
+      { "gram": 100, "price": 231958000, "buyback": 219345000 },
+      { "gram": 250, "price": 579723000, "buyback": 546733000 },
+      { "gram": 500, "price": 1158085000, "buyback": 1093466000 }
+    ]
+  },
+  "scrape_status": {
+    "pegadaian_galeri24": "ok",
+    "antam_lm": "ok",
+    "spot_xau_idr": "ok"
+  }
+}
