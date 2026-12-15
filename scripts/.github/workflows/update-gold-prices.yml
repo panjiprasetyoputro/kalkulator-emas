@@ -1,0 +1,41 @@
+name: Update Harga Emas Harian (09:00 WIB)
+
+on:
+  schedule:
+    # 02:00 UTC = 09:00 WIB setiap hari
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scrape latest gold prices
+        run: python scripts/scrape_prices.py
+
+      - name: Commit and push if prices changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet prices.json; then
+            echo "Tidak ada perubahan harga hari ini."
+          else
+            DATE_WIB=$(TZ="Asia/Jakarta" date "+%Y-%m-%d %H:%M WIB")
+            git add prices.json
+            git commit -m "chore: update harga emas harian (${DATE_WIB})"
+            git push
+          fi
