@@ -280,6 +280,61 @@
       border-radius: 4px;
     }
 
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-main);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .provider-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 32px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-main);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .provider-logo-box img {
+      max-width: 100%;
+      max-height: 22px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
     .toast-item {
       border-radius: 6px;
       animation: toastIn 0.2s ease-out forwards;
@@ -369,7 +424,7 @@
     </div>
 
     <div id="syncLoadingBar" class="hidden bg-amber-600 text-stone-950 text-xs font-semibold py-1.5 px-4 text-center" role="status" aria-live="polite">
-      Memuat harga emas terbaru dari prices.json / sumber publik...
+      Memuat harga emas terbaru dari GitHub Pages (panjiprasetyoputro/kalkulator-emas)...
     </div>
   </header>
 
@@ -392,7 +447,7 @@
           <div class="lg:col-span-5 lg:border-r lg:pr-6" style="border-color: var(--border-main);">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold uppercase tracking-wide text-muted">Angsuran Terendah per Bulan</span>
-              <span id="kpiBrandBadge" class="tag-accent text-xs font-semibold px-2 py-0.5">Antam LM</span>
+              <span id="kpiBrandBadge" class="tag-accent inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1">Antam LM</span>
             </div>
             <div id="kpiLowestMonthly" class="font-editorial tabular-nums text-3xl sm:text-4xl font-bold mt-1.5" style="color: var(--positive);">Rp 0</div>
             <p id="kpiLowestProvider" class="text-xs sm:text-sm text-muted mt-1">-</p>
@@ -427,7 +482,8 @@
 
           <div>
             <label for="selectBrand" class="block text-xs font-semibold mb-1.5">Merek Emas Batangan</label>
-            <select id="selectBrand" class="field-input w-full px-3 text-sm font-medium">
+            <div id="brandLogoPicker" class="grid grid-cols-2 gap-2 mb-2" role="group" aria-label="Pilih merek emas batangan"></div>
+            <select id="selectBrand" class="field-input w-full px-3 text-sm font-medium" aria-label="Daftar merek emas batangan">
               <option value="antam_lm">Antam (Logam Mulia Resmi)</option>
               <option value="antam_pegadaian">Antam (Pegadaian)</option>
               <option value="galeri24">Galeri 24 (Pegadaian)</option>
@@ -512,13 +568,14 @@
 
           <div class="pt-3 border-t" style="border-color: var(--border-main);">
             <button id="btnToggleCustomRates" type="button" aria-expanded="false" aria-controls="customRatesPanel" class="btn-secondary w-full flex items-center justify-between px-3 text-xs font-semibold">
-              <span>Sesuaikan Margin / Tarif Promo</span>
+              <span>Sesuaikan Tarif &amp; Biaya Admin</span>
               <span id="customRatesStateText" class="text-muted">Buka</span>
             </button>
             <div id="customRatesPanel" class="hidden mt-3 space-y-3 surface-subtle p-3">
-              <div id="customRatesList" class="space-y-2.5"></div>
+              <p class="text-xs text-muted">Ubah margin atau biaya administrasi jika Anda mendapat promo khusus.</p>
+              <div id="customRatesList" class="space-y-3"></div>
               <button id="btnResetRates" type="button" class="btn-secondary w-full text-xs font-semibold">
-                Reset Tarif Resmi Default
+                Reset Tarif &amp; Admin Resmi
               </button>
             </div>
           </div>
@@ -553,18 +610,45 @@
               <canvas id="comparisonChart" aria-label="Grafik komposisi biaya antar penyedia cicilan emas" role="img"></canvas>
             </div>
           </div>
+
+          <div class="surface-card p-5">
+            <div class="pb-3 border-b" style="border-color: var(--border-main);">
+              <h3 class="font-editorial text-lg font-bold">Rincian Biaya Administrasi Semua Penyedia</h3>
+              <p class="text-xs text-muted mt-0.5">Biaya administrasi otomatis masuk ke pembayaran awal (akad) dan total keseluruhan simulasi.</p>
+            </div>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b" style="border-color: var(--border-strong); background-color: var(--bg-subtle);">
+                    <th scope="col" class="py-2.5 px-3 font-semibold">Penyedia</th>
+                    <th scope="col" class="py-2.5 px-3 font-semibold">Ketentuan Admin</th>
+                    <th scope="col" class="py-2.5 px-3 font-semibold text-right">Estimasi Simulasi</th>
+                    <th scope="col" class="py-2.5 px-3 font-semibold">Catatan Biaya Lain</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFeeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- VIEW 2: TABUNGAN EMAS PEGADAIAN -->
     <section id="viewTabungan" role="tabpanel" aria-labelledby="tabTabungan" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-back-home="true" class="btn-secondary inline-flex items-center gap-2 px-3.5 text-xs font-semibold">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <span class="text-xs text-muted">Halaman Utama / <strong style="color: var(--text-primary);">Tabungan Emas Pegadaian</strong></span>
+      </div>
       <div class="surface-card bullion-rule p-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-5 lg:border-r lg:pr-6" style="border-color: var(--border-main);">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold uppercase tracking-wide text-muted">Estimasi Saldo Emas Terkumpul</span>
-              <span class="tag-accent text-xs font-semibold px-2 py-0.5">Tabungan Emas</span>
+              <span id="tabProviderLogoSlot" class="inline-flex items-center gap-2"><span class="tag-accent text-xs font-semibold px-2 py-0.5">Tabungan Emas</span></span>
             </div>
             <div id="tabKpiGrams" class="font-editorial tabular-nums text-3xl sm:text-4xl font-bold mt-1.5" style="color: var(--positive);">0,0000 gr</div>
             <p id="tabKpiRatesSub" class="text-xs sm:text-sm text-muted mt-1 tabular-nums">Beli: Rp 22.860/0,01 gr | Buyback: Rp 22.120/0,01 gr</p>
@@ -733,6 +817,13 @@
 
     <!-- VIEW 3: JADWAL & PROYEKSI -->
     <section id="viewSchedule" role="tabpanel" aria-labelledby="tabSchedule" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-back-home="true" class="btn-secondary inline-flex items-center gap-2 px-3.5 text-xs font-semibold">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <span class="text-xs text-muted">Halaman Utama / <strong style="color: var(--text-primary);">Jadwal &amp; Proyeksi</strong></span>
+      </div>
       <div class="surface-card p-5">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b pb-4" style="border-color: var(--border-main);">
           <div>
@@ -782,7 +873,7 @@
       <div class="surface-card p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="font-editorial text-lg font-bold">Rincian Angsuran per Bulan</h3>
-          <span id="scheduleMetaBadge" class="tag-accent text-xs font-semibold px-2.5 py-1">12 Bulan</span>
+          <span id="scheduleProviderLogo" class="inline-flex items-center"></span><span id="scheduleMetaBadge" class="tag-accent text-xs font-semibold px-2.5 py-1">12 Bulan</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
@@ -803,9 +894,16 @@
 
     <!-- VIEW 4: DAFTAR HARGA HARI INI -->
     <section id="viewPrices" role="tabpanel" aria-labelledby="tabPrices" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-back-home="true" class="btn-secondary inline-flex items-center gap-2 px-3.5 text-xs font-semibold">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <span class="text-xs text-muted">Halaman Utama / <strong style="color: var(--text-primary);">Daftar Harga Resmi</strong></span>
+      </div>
       <div class="surface-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Tabungan Emas Pegadaian (Digital)</span>
+          <div class="flex items-center gap-2.5"><span id="priceStripPegadaianLogo"></span><span class="text-xs font-semibold uppercase tracking-wide text-muted">Tabungan Emas Pegadaian (Digital)</span></div>
           <div class="text-sm sm:text-base font-bold tabular-nums mt-0.5">
             Beli: <span id="priceStripTabBuy" style="color: var(--accent);">Rp 22.860 / 0,01 gr</span>
             <span class="mx-2 text-muted">|</span>
@@ -822,7 +920,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <h2 class="font-editorial text-lg font-bold">Daftar Harga Emas Batangan Hari Ini</h2>
-            <p id="priceTableSubtitle" class="text-xs text-muted mt-0.5">Acuan resmi 14 Desember 2026 (otomatis membaca prices.json saat di-hosting).</p>
+            <p id="priceTableSubtitle" class="text-xs text-muted mt-0.5">Terhubung otomatis ke GitHub Pages (panjiprasetyoputro/kalkulator-emas/prices.json).</p>
           </div>
           <div id="priceBrandFilter" class="flex flex-wrap gap-2" role="group" aria-label="Filter merek emas">
             <button type="button" data-brand="antam_lm" class="price-brand-btn px-3.5 text-xs font-semibold chip-active">Antam LM</button>
@@ -954,6 +1052,127 @@
     const INITIAL_BRAND_SNAPSHOT = JSON.parse(JSON.stringify(BRAND_CATALOG));
     const INITIAL_TABUNGAN_SNAPSHOT = { ...TABUNGAN_EMAS_BASELINE };
 
+    const BRAND_LOGOS = {
+      antam_lm: {
+        img: 'https://www.google.com/s2/favicons?domain=logammulia.com&sz=64',
+        alt: 'Logo Antam Logam Mulia',
+        mono: 'LM',
+        bg: '#991B1B',
+        fg: '#FFFFFF'
+      },
+      antam_pegadaian: {
+        img: 'https://www.google.com/s2/favicons?domain=pegadaian.co.id&sz=64',
+        alt: 'Logo Antam Pegadaian',
+        mono: 'ANT',
+        bg: '#006837',
+        fg: '#FFFFFF'
+      },
+      galeri24: {
+        img: 'https://www.google.com/s2/favicons?domain=galeri24.co.id&sz=64',
+        alt: 'Logo Galeri 24',
+        mono: 'G24',
+        bg: '#14532D',
+        fg: '#FDE047'
+      },
+      ubs: {
+        img: 'https://www.google.com/s2/favicons?domain=ubslifestyle.com&sz=64',
+        alt: 'Logo UBS Gold',
+        mono: 'UBS',
+        bg: '#1C1917',
+        fg: '#F59E0B'
+      }
+    };
+
+    const PROVIDER_LOGOS = {
+      pegadaian: {
+        img: 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Pegadaian_logo_%282013%29.svg',
+        alt: 'Logo PT Pegadaian',
+        mono: 'PGD',
+        bg: '#006837',
+        fg: '#FFFFFF'
+      },
+      bca_syariah: {
+        img: 'https://upload.wikimedia.org/wikipedia/commons/0/07/BCA_Syariah.svg',
+        alt: 'Logo BCA Syariah',
+        mono: 'BCA',
+        bg: '#00529C',
+        fg: '#FFFFFF'
+      },
+      bsi_reguler: {
+        img: 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia.svg',
+        alt: 'Logo Bank Syariah Indonesia',
+        mono: 'BSI',
+        bg: '#00A39D',
+        fg: '#FFFFFF'
+      },
+      bsi_payroll: {
+        img: 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia.svg',
+        alt: 'Logo Bank Syariah Indonesia',
+        mono: 'BSI',
+        bg: '#00A39D',
+        fg: '#FFFFFF'
+      },
+      cimb_syariah: {
+        img: 'https://upload.wikimedia.org/wikipedia/commons/3/38/CIMB_Niaga_logo.svg',
+        alt: 'Logo CIMB Niaga Syariah',
+        mono: 'CIMB',
+        bg: '#790008',
+        fg: '#FFFFFF'
+      }
+    };
+
+    function renderBrandLogoHtml(brandId) {
+      const m = BRAND_LOGOS[brandId] || BRAND_LOGOS.antam_lm;
+      return `<span class="brand-logo-wrap"><img src="${m.img}" alt="${m.alt}" width="18" height="18" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="logo-fallback" style="background:${m.bg};color:${m.fg};">${m.mono}</span></span>`;
+    }
+
+    function renderProviderLogoHtml(providerId) {
+      const m = PROVIDER_LOGOS[providerId] || PROVIDER_LOGOS.pegadaian;
+      return `<span class="provider-logo-box"><img src="${m.img}" alt="${m.alt}" width="70" height="22" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="logo-fallback" style="background:${m.bg};color:${m.fg};">${m.mono}</span></span>`;
+    }
+
+    function renderBrandLogoPicker() {
+      const container = document.getElementById('brandLogoPicker');
+      if (!container) return;
+      container.innerHTML = '';
+      Object.values(BRAND_CATALOG).forEach(b => {
+        const active = b.id === state.brand;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center gap-2 px-2.5 py-2 text-left text-xs font-semibold ${active ? 'chip-active' : 'chip-inactive'}`;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.setAttribute('data-brand-pick', b.id);
+        btn.innerHTML = `${renderBrandLogoHtml(b.id)}<span class="truncate">${b.shortName}</span>`;
+        btn.addEventListener('click', () => {
+          state.brand = b.id;
+          document.getElementById('selectBrand').value = b.id;
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function populateStaticLogoSlots() {
+      const tabSlot = document.getElementById('tabProviderLogoSlot');
+      if (tabSlot && !tabSlot.dataset.logoMounted) {
+        tabSlot.insertAdjacentHTML('afterbegin', renderProviderLogoHtml('pegadaian'));
+        tabSlot.dataset.logoMounted = '1';
+      }
+      const stripSlot = document.getElementById('priceStripPegadaianLogo');
+      if (stripSlot && !stripSlot.dataset.logoMounted) {
+        stripSlot.innerHTML = renderProviderLogoHtml('pegadaian');
+        stripSlot.dataset.logoMounted = '1';
+      }
+      document.querySelectorAll('#priceBrandFilter .price-brand-btn').forEach(btn => {
+        if (btn.dataset.logoMounted) return;
+        const bid = btn.getAttribute('data-brand');
+        const label = btn.textContent.trim();
+        btn.classList.add('inline-flex', 'items-center', 'gap-1.5');
+        btn.innerHTML = `${renderBrandLogoHtml(bid)}<span>${label}</span>`;
+        btn.dataset.logoMounted = '1';
+      });
+    }
+
     const DEFAULT_PROVIDERS = [
       {
         id: 'pegadaian',
@@ -965,6 +1184,8 @@
         rateUnitLabel: '% / bln (dr nilai emas)',
         adminType: 'flat',
         adminValue: 50000,
+        adminRuleLabel: 'Rp 50.000 flat / transaksi',
+        otherFeesNote: 'Dibayar 1x saat akad bersama DP; tidak ada biaya admin bulanan.',
         tenors: [3, 6, 12, 18, 24, 36],
         supportedBrands: ['galeri24', 'antam_pegadaian', 'ubs', 'antam_lm'],
         minGram: 0.5,
@@ -980,6 +1201,8 @@
         rateUnitLabel: '% efektif / thn',
         adminType: 'flat',
         adminValue: 200000,
+        adminRuleLabel: 'Rp 200.000 flat / pengajuan',
+        otherFeesNote: 'Berlaku untuk pecahan 5 gr s.d. 250 gr; biaya materai disiapkan nasabah, asuransi jiwa opsional.',
         tenors: [12, 24, 36, 48, 60],
         supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
         minGram: 5,
@@ -995,6 +1218,8 @@
         rateUnitLabel: '% efektif / thn',
         adminType: 'percent_principal',
         adminValue: 1,
+        adminRuleLabel: '1% dari plafon pembiayaan',
+        otherFeesNote: 'Dibayar saat akad; biaya materai disiapkan nasabah, emas diasuransikan bank.',
         tenors: [12, 24, 36, 48, 60],
         supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
         minGram: 5,
@@ -1013,6 +1238,8 @@
         tenors: [12, 24, 36, 48, 60],
         supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24'],
         minGram: 5,
+        adminRuleLabel: 'Rp 0 (Bebas biaya admin)',
+        otherFeesNote: 'Program khusus Payroll / pengajuan promo BYOND by BSI (tarif reguler 1%).',
         notes: 'Program Payroll BSI: DP mulai 0%, spesial margin 8,75%/thn, bebas biaya admin (plafon s.d. Rp 350 jt).'
       },
       {
@@ -1028,6 +1255,8 @@
         tenors: [12, 24, 36, 48, 60],
         supportedBrands: ['antam_lm', 'antam_pegadaian', 'galeri24', 'ubs'],
         minGram: 1,
+        adminRuleLabel: 'Rp 0 (Bebas biaya apapun)',
+        otherFeesNote: 'Bebas biaya admin & asuransi jiwa; harga sudah termasuk sertifikat dan asuransi pengiriman.',
         notes: 'DP 0%, bebas biaya admin, tanpa jaminan (emas fisik langsung diterima nasabah). Margin mulai 0,88% flat/bln.'
       }
     ];
@@ -1062,10 +1291,14 @@
         updatedAt: BASELINE_DATE,
         sourceLabel: 'Acuan 14 Des 2026'
       },
-      customRates: {}
+      customRates: {},
+      customAdminFees: {}
     };
 
-    DEFAULT_PROVIDERS.forEach(p => { state.customRates[p.id] = p.rate; });
+    DEFAULT_PROVIDERS.forEach(p => {
+      state.customRates[p.id] = p.rate;
+      state.customAdminFees[p.id] = p.adminValue;
+    });
 
     let comparisonChartInstance = null;
     let projectionChartInstance = null;
@@ -1113,7 +1346,7 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     };
 
-    // Priority 1: Load exact official scraped ./prices.json (updated 09:00 WIB by GitHub Actions)
+    // Priority 1: Load exact official scraped prices.json from panjiprasetyoputro/kalkulator-emas (updated 09:00 WIB by GitHub Actions)
     // Priority 2: Fallback to live global Spot XAU/IDR scaling
     async function syncLiveGoldPrice(manualTrigger = false) {
       state.liveSync.status = 'syncing';
@@ -1121,10 +1354,19 @@
       document.getElementById('syncErrorBanner').classList.add('hidden');
       updateSyncHeaderUI();
 
-      // 1. Try ./prices.json first
-      try {
-        const res = await fetch(`./prices.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
+      // 1. Try GitHub Pages & Raw GitHub prices.json (panjiprasetyoputro/kalkulator-emas)
+      const officialEndpoints = [
+        `./prices.json?t=${Date.now()}`,
+        `https://panjiprasetyoputro.github.io/kalkulator-emas/prices.json?t=${Date.now()}`,
+        `https://raw.githubusercontent.com/panjiprasetyoputro/kalkulator-emas/main/prices.json?t=${Date.now()}`
+      ];
+      for (const officialUrl of officialEndpoints) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        try {
+          const res = await fetch(officialUrl, { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
           const json = await res.json();
           if (json && json.brands) {
             Object.keys(BRAND_CATALOG).forEach(k => {
@@ -1144,19 +1386,20 @@
               spotIdrPerGram: spot,
               multiplier: 1, // prices.json already holds exact official scraped prices
               updatedAt: json.updated_at || getTodayKey(),
-              sourceLabel: json.source_label || 'Resmi Pegadaian & Antam (Auto-Update)'
+              sourceLabel: json.source_label || 'GitHub Pages panjiprasetyoputro/kalkulator-emas (09:00 WIB)'
             };
             document.getElementById('syncLoadingBar').classList.add('hidden');
             updateSyncHeaderUI();
             renderAll();
             if (manualTrigger) {
-              showToast(`Harga resmi diperbarui dari prices.json (${state.liveSync.updatedAt}).`, 'success');
+              showToast(`Harga resmi diperbarui dari GitHub Pages (${state.liveSync.updatedAt}).`, 'success');
             }
             return;
           }
+        } catch (e) {
+          clearTimeout(timer);
+          // Try next endpoint or fall back to Spot XAU/IDR
         }
-      } catch (e) {
-        // Fallback to Spot XAU/IDR if prices.json is unavailable
       }
 
       // 2. Fallback: Spot XAU/IDR public API
@@ -1332,9 +1575,10 @@
       const dpAmount = Math.round(totalPrice * (effectiveDpPct / 100));
       const principal = Math.max(0, totalPrice - dpAmount);
 
+      const activeAdminVal = state.customAdminFees[provider.id] !== undefined ? state.customAdminFees[provider.id] : provider.adminValue;
       let adminFee = 0;
-      if (provider.adminType === 'flat') adminFee = provider.adminValue;
-      else if (provider.adminType === 'percent_principal') adminFee = Math.round(principal * (provider.adminValue / 100));
+      if (provider.adminType === 'flat') adminFee = Math.round(activeAdminVal);
+      else if (provider.adminType === 'percent_principal') adminFee = Math.round(principal * (activeAdminVal / 100));
 
       let monthlyInstallment = 0;
       let totalMargin = 0;
@@ -1417,28 +1661,64 @@
       const container = document.getElementById('customRatesList');
       container.innerHTML = '';
       DEFAULT_PROVIDERS.forEach(p => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2';
-        const label = document.createElement('label');
-        label.className = 'text-xs leading-snug';
-        label.htmlFor = `rate_${p.id}`;
-        label.innerHTML = `<span class="font-semibold block">${p.name}</span><span class="text-muted">${p.rateUnitLabel}</span>`;
-        const input = document.createElement('input');
-        input.id = `rate_${p.id}`;
-        input.type = 'number';
-        input.step = '0.01';
-        input.min = '0';
-        input.max = '30';
-        input.value = state.customRates[p.id];
-        input.className = 'field-input w-24 px-2 text-xs font-bold text-right tabular-nums';
-        input.addEventListener('input', (e) => {
+        const block = document.createElement('div');
+        block.className = 'pb-2.5 border-b last:border-b-0 last:pb-0 space-y-1.5';
+        block.style.borderColor = 'var(--border-main)';
+
+        const title = document.createElement('div');
+        title.className = 'text-xs font-semibold';
+        title.textContent = p.name;
+        block.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-2';
+
+        const rateWrap = document.createElement('div');
+        const rateLabel = document.createElement('label');
+        rateLabel.className = 'block text-[11px] text-muted mb-0.5';
+        rateLabel.htmlFor = `rate_${p.id}`;
+        rateLabel.textContent = p.rateUnitLabel;
+        const rateInput = document.createElement('input');
+        rateInput.id = `rate_${p.id}`;
+        rateInput.type = 'number';
+        rateInput.step = '0.01';
+        rateInput.min = '0';
+        rateInput.max = '30';
+        rateInput.value = state.customRates[p.id];
+        rateInput.className = 'field-input w-full px-2 text-xs font-bold text-right tabular-nums';
+        rateInput.addEventListener('input', (e) => {
           const val = parseFloat(e.target.value);
           state.customRates[p.id] = Number.isFinite(val) && val >= 0 ? val : 0;
           renderCalculationViews();
         });
-        row.appendChild(label);
-        row.appendChild(input);
-        container.appendChild(row);
+        rateWrap.appendChild(rateLabel);
+        rateWrap.appendChild(rateInput);
+
+        const adminWrap = document.createElement('div');
+        const adminLabel = document.createElement('label');
+        adminLabel.className = 'block text-[11px] text-muted mb-0.5';
+        adminLabel.htmlFor = `admin_${p.id}`;
+        adminLabel.textContent = p.adminType === 'percent_principal' ? 'Admin (% plafon)' : 'Admin (Rp flat)';
+        const adminInput = document.createElement('input');
+        adminInput.id = `admin_${p.id}`;
+        adminInput.type = 'number';
+        adminInput.step = p.adminType === 'percent_principal' ? '0.1' : '10000';
+        adminInput.min = '0';
+        adminInput.max = p.adminType === 'percent_principal' ? '10' : '5000000';
+        adminInput.value = state.customAdminFees[p.id];
+        adminInput.className = 'field-input w-full px-2 text-xs font-bold text-right tabular-nums';
+        adminInput.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          state.customAdminFees[p.id] = Number.isFinite(val) && val >= 0 ? val : 0;
+          renderCalculationViews();
+        });
+        adminWrap.appendChild(adminLabel);
+        adminWrap.appendChild(adminInput);
+
+        grid.appendChild(rateWrap);
+        grid.appendChild(adminWrap);
+        block.appendChild(grid);
+        container.appendChild(block);
       });
     }
 
@@ -1464,7 +1744,7 @@
       const bestTotalOffer = [...kpiPool].sort((a, b) => a.totalPaid - b.totalPaid)[0];
       const lowestMonthlyOffer = [...kpiPool].sort((a, b) => a.monthlyInstallment - b.monthlyInstallment)[0];
 
-      document.getElementById('kpiBrandBadge').textContent = brand.shortName;
+      document.getElementById('kpiBrandBadge').innerHTML = `${renderBrandLogoHtml(brand.id)}<span>${brand.shortName}</span>`;
       document.getElementById('kpiGoldTotal').textContent = fmtIDR(totals.totalPrice);
       document.getElementById('kpiGoldSub').textContent = `${fmtGram(state.gram)} x ${totals.qty} keping (Total ${fmtGram(totals.totalGrams)})`;
       document.getElementById('kpiLowestMonthly').textContent = fmtIDR(lowestMonthlyOffer.monthlyInstallment);
@@ -1510,8 +1790,9 @@
           card.innerHTML = `
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
               <div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
                   <span class="text-xs font-bold tabular-nums text-muted">0${idx + 1}</span>
+                  ${renderProviderLogoHtml(offer.provider.id)}
                   <h3 class="text-sm sm:text-base font-bold">${offer.provider.name}</h3>
                   ${isBest ? '<span class="tag-best text-xs font-bold px-2 py-0.5">Paling Hemat</span>' : ''}
                 </div>
@@ -1527,7 +1808,7 @@
               <div>
                 <span class="text-muted block">Bayar Awal (DP + Admin)</span>
                 <strong class="block mt-0.5">${fmtIDR(offer.upfrontTotal)}</strong>
-                <span class="text-muted block">DP ${offer.effectiveDpPct}% + Adm ${fmtIDR(offer.adminFee)}</span>
+                <span class="text-muted block">DP ${offer.effectiveDpPct}% + Admin ${fmtIDR(offer.adminFee)}</span>
               </div>
               <div>
                 <span class="text-muted block">Pokok Pembiayaan</span>
@@ -1560,8 +1841,37 @@
         });
       }
 
+      renderAdminFeeTable(allOffers);
       renderComparisonChart(sortedOffers.length > 0 ? sortedOffers : allOffers, totals.totalPrice);
       renderScheduleAndProjection(allOffers, totals);
+    }
+
+    function renderAdminFeeTable(allOffers) {
+      const tbody = document.getElementById('adminFeeTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      allOffers.forEach(o => {
+        const p = o.provider;
+        const activeAdminVal = state.customAdminFees[p.id] !== undefined ? state.customAdminFees[p.id] : p.adminValue;
+        const isCustom = activeAdminVal !== p.adminValue;
+        const ruleText = isCustom
+          ? (p.adminType === 'percent_principal' ? `${String(activeAdminVal).replace('.', ',')}% plafon (kustom)` : `${fmtIDR(activeAdminVal)} flat (kustom)`)
+          : p.adminRuleLabel;
+        const tr = document.createElement('tr');
+        tr.setAttribute('style', 'border-bottom: 1px solid var(--border-main);');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-2">
+              ${renderProviderLogoHtml(p.id)}
+              <span class="font-semibold">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 font-medium">${ruleText}</td>
+          <td class="py-2.5 px-3 text-right font-bold tabular-nums" style="color: ${o.adminFee === 0 ? 'var(--positive)' : 'var(--accent)'};">${o.adminFee === 0 ? 'Rp 0 (Gratis)' : fmtIDR(o.adminFee)}</td>
+          <td class="py-2.5 px-3 text-xs text-muted">${p.otherFeesNote || p.notes}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     function renderTabunganView() {
@@ -1721,6 +2031,8 @@
       netPctEl.textContent = `${sign}${netPct.toFixed(1).replace('.', ',')}% terhadap total biaya cicilan`;
       netCard.setAttribute('style', netGain >= 0 ? 'background-color: var(--positive-soft); border: 1px solid var(--positive-border);' : 'background-color: var(--danger-soft); border: 1px solid var(--danger-border);');
       netEl.setAttribute('style', netGain >= 0 ? 'color: var(--positive);' : 'color: var(--danger);');
+      const schedLogo = document.getElementById('scheduleProviderLogo');
+      if (schedLogo) schedLogo.innerHTML = renderProviderLogoHtml(selectedOffer.provider.id);
       document.getElementById('scheduleMetaBadge').textContent = `${selectedOffer.provider.name} | ${n} Bulan`;
 
       const tbody = document.getElementById('scheduleTableBody');
@@ -1786,7 +2098,7 @@
       const tbody = document.getElementById('priceTableBody');
       const sub = document.getElementById('priceTableSubtitle');
       sub.textContent = state.liveSync.status === 'official_json'
-        ? `Sumber resmi prices.json (diperbarui ${state.liveSync.updatedAt}).`
+        ? `Sumber resmi GitHub Pages panjiprasetyoputro/kalkulator-emas (diperbarui ${state.liveSync.updatedAt}).`
         : (state.liveSync.status === 'live'
           ? `Tersinkronisasi otomatis dengan Spot XAU/IDR live (${state.liveSync.updatedAt}).`
           : `Acuan resmi ${BASELINE_DATE}.`);
@@ -1839,6 +2151,8 @@
     }
 
     function renderAll() {
+      renderBrandLogoPicker();
+      populateStaticLogoSlots();
       renderWeightChips();
       renderCalculationViews();
       renderTabunganView();
@@ -1855,7 +2169,7 @@
         `Harga Emas: ${fmtIDR(totals.totalPrice)} (${state.liveSync.sourceLabel})`,
         `Tenor: ${state.tenor} bulan | DP Diinginkan: ${state.dpPct}%`,
         'Perbandingan Penyedia:',
-        ...offers.map((o, idx) => `${idx + 1}. ${o.provider.name}: ${fmtIDR(o.monthlyInstallment)}/bln (${o.effectiveTenor} bln) | DP+Admin: ${fmtIDR(o.upfrontTotal)} | Total: ${fmtIDR(o.totalPaid)}`)
+        ...offers.map((o, idx) => `${idx + 1}. ${o.provider.name}: ${fmtIDR(o.monthlyInstallment)}/bln (${o.effectiveTenor} bln) | Admin: ${fmtIDR(o.adminFee)} | Bayar Awal: ${fmtIDR(o.upfrontTotal)} | Total: ${fmtIDR(o.totalPaid)}`)
       ].join('\n');
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1933,7 +2247,23 @@
         document.getElementById('btnToggleCustomRates').setAttribute('aria-expanded', hidden ? 'false' : 'true');
         document.getElementById('customRatesStateText').textContent = hidden ? 'Buka' : 'Tutup';
       });
-      document.getElementById('btnResetRates').addEventListener('click', () => { DEFAULT_PROVIDERS.forEach(p => { state.customRates[p.id] = p.rate; }); renderCustomRatesPanel(); renderCalculationViews(); showToast('Tarif margin dikembalikan ke ketentuan resmi default.', 'info'); });
+      document.getElementById('btnResetRates').addEventListener('click', () => {
+        DEFAULT_PROVIDERS.forEach(p => {
+          state.customRates[p.id] = p.rate;
+          state.customAdminFees[p.id] = p.adminValue;
+        });
+        renderCustomRatesPanel();
+        renderCalculationViews();
+        showToast('Tarif margin dan biaya administrasi dikembalikan ke ketentuan resmi.', 'info');
+      });
+
+      document.querySelectorAll('[data-back-home="true"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab('calc', true);
+          const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+      });
 
       const setTabMode = (mode) => {
         state.tabungan.mode = mode;
